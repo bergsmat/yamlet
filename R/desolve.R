@@ -1,18 +1,62 @@
-#' Desolve Guide
+#' Undo Effects of Resolve
 #'
 #' Un-resolves explicit versions of 'guide' to implicit usage.
 #' Generic, with methods 
 #' \code{\link{desolve.decorated}},
 #' \code{\link{desolve.classified}}, and 
 #' \code{\link{desolve.dvec}}.
+#' This is the reverse of \code{\link{resolve}}.
+#'
 #' @param x object
 #' @param ... passed arguments
 #' @export
-#' @keywords internal
 #' @return see methods
-#' @family resolve
+#' @family desolve
 #' @examples
-#' example(resolve.decorated)
+#'
+#' library(tibble)
+#' library(magrittr)
+#' 
+#' # We create some sample data, and decorate it.
+#' 
+#' x <- tribble(
+#'   ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+#'   '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+#'   '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+#'   '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+#'   '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+#'   '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+#'   '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+#'   '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+#'   '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+#' )
+#' 
+#' x %<>% decorate('
+#' 
+#' SUBJID: Subject Identifier
+#' STUDY:  Study Identifier
+#' AGE:    [ Age, year ]
+#' SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+#' WT:     [ Baseline Body Weight, kg ]
+#' TIME:   [ Time Since First Dose, h ]
+#' EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+#' AMT:    [ Dose Amount, mg ]
+#' DV:     [ Drug Concentration, ng/mL ]
+#' 
+#' ')
+#' 
+#' # We display x.
+#' x
+#' 
+#' # We display the resolved form, then switch back.
+#' x %<>% resolve
+#' x
+#' 
+#' x %<>% desolve
+#' x
+#' 
+#' 
+#' 
 desolve <- function(x, ...)UseMethod('desolve')
 
 #' Desolve Default
@@ -23,7 +67,7 @@ desolve <- function(x, ...)UseMethod('desolve')
 #' @export
 #' @keywords internal
 #' @return class of x
-#' @family resolve
+#' @family desolve
 desolve.default <- function(x, ...)x
 
 #' Desolve Guide for Decorated
@@ -37,9 +81,9 @@ desolve.default <- function(x, ...)x
 #' @param x decorated
 #' @param ... passed to \code{\link{drop_title}}, \code{\link{unclassified}}, and \code{\link{implicit_guide}}
 #' @export
+#' @keywords internal
 #' @return decorated
-#' @family resolve
-#' @family interface
+#' @family desolve
 #' @examples
 #' library(magrittr)
 #' file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
@@ -68,8 +112,9 @@ desolve.decorated <- function(x, ...){
 #' @param x classified
 #' @param ... passed to \code{\link{drop_title}}, \code{\link{unclassified}}, and \code{\link{unclassified}}
 #' @export
+#' @keywords internal
 #' @return dvec
-#' @family resolve
+#' @family desolve
 #' @family classified
 #' @examples
 #' library(magrittr)
@@ -104,10 +149,10 @@ desolve.classified <- function(x, ...){
 #' @param x 
 #' @param ... passed to \code{\link{drop_title}}, \code{\link{unclassified}}, and \code{\link{implicit_guide}}
 #' @export
-#' @return dvec
-#' @family resolve
-#' @family dvec
 #' @keywords internal
+#' @return dvec
+#' @family desolve
+#' @family dvec
 #' @examples
 #' library(magrittr)
 #' x <- as_dvec(4:6)
@@ -133,7 +178,7 @@ desolve.dvec <- function(x, ...){
 #' @export
 #' @keywords internal
 #' @return decorated
-#' @family resolve
+#' @family desolve
 #' @examples
 #' head(desolve(Theoph))
 desolve.data.frame <- function(x, ...){

@@ -2,7 +2,7 @@
 % Please edit documentation in R/canonical.R
 \name{canonical}
 \alias{canonical}
-\title{Enforce Canonical Order}
+\title{Enforce Canonical Attribute Order}
 \usage{
 canonical(x, ...)
 }
@@ -15,8 +15,45 @@ canonical(x, ...)
 list
 }
 \description{
-Enforce canonical order.  Generic, with
+Enforce canonical attribute order.  Generic, with
 method: \code{\link{canonical.decorated}}.
+Yamlet decorations are implemented as
+column attributes, which have no order per se.
+For storage purposes, it makes sense to
+sort them in canonical order.  See examples.
+}
+\examples{
+library(tibble)
+library(magrittr)
+
+# We make some sample data.
+
+x <- tribble(
+~SUBJID,  ~AGE, ~WT,
+'101-01', 45,   70,
+'101-02', 50,   75,
+'201-01', 55,   80,
+'201-02', 35,   65
+)
+
+# Nothing stops us from supplying labels in units in unconventional order.
+
+x \%<>\% decorate('
+
+SUBJID: Subject Identifier
+AGE:    [ label: Age,  guide: year ]
+WT:     [ guide: kg,   label: Baseline Body Weight]
+')
+
+# Checking decorations shows what we wrote.
+
+decorations(x)
+
+# canonical() forces attribute order to match.
+
+canonical(decorations(x))
+decorations(canonical(x)) # same result
+
 }
 \seealso{
 Other canonical: 
@@ -24,4 +61,3 @@ Other canonical:
 \code{\link{canonical.yamlet}()}
 }
 \concept{canonical}
-\keyword{internal}

@@ -8,8 +8,8 @@
 #' @keywords internal
 #' @return see methods
 #' @family enscript
-#' @seealso modify.default
-#' @seealso as_spork
+# @seealso modify.default
+# @seealso as_spork
 #' @examples
 #' example(enscript.default)
 enscript <- function(x, ...)UseMethod('enscript')
@@ -22,7 +22,7 @@ enscript <- function(x, ...)UseMethod('enscript')
 #' @export
 #' @keywords internal
 #' @return class of x
-#' @family resolve
+#' @family enscript
 enscript.default <- function(x, ...)x
 
 #' Enscript Data Frame
@@ -35,7 +35,7 @@ enscript.default <- function(x, ...)x
 #' @export
 #' @keywords internal
 #' @return decorated
-#' @family resolve
+#' @family enscript
 #' @examples
 #' head(enscript(Theoph))
 enscript.data.frame <- function(x, ...){
@@ -91,11 +91,11 @@ enscript.data.frame <- function(x, ...){
 #' @param format one of 'latex' or 'html'
 #' @param scripted logical; always passed to \code{\link{resolve.decorated}} as FALSE (avoids circularity)
 #' @export
+#' @keywords internal
 #' @importFrom knitr is_latex_output
 #' @importFrom spork as_html as_latex as_plotmath concatenate htmlToken as_spork
 #' @return 'enscript', a superclass of x
 #' @family enscript
-#' @family interface
 #' @examples
 #' library(magrittr)
 #' library(ggplot2)

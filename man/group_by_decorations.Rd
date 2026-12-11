@@ -13,26 +13,19 @@ group_by_decorations(x, ...)
 }
 \description{
 Groups according to decorations.  Generic, 
-with method \code{\link{group_by_decorations.data.frame}}
+with method \code{\link{group_by_decorations.data.frame}}.
+Groups by the variables specified in the decorations.
+}
+\examples{
+example(decorate_groups)
+
 }
 \seealso{
-Other decorate: 
-\code{\link{as_decorated}()},
-\code{\link{as_decorated.default}()},
-\code{\link{decorate}()},
-\code{\link{decorate.character}()},
-\code{\link{decorate.data.frame}()},
-\code{\link{decorate.list}()},
+Other decorate_groups: 
 \code{\link{decorate_groups}()},
 \code{\link{decorate_groups.data.frame}()},
-\code{\link{decorations}()},
-\code{\link{decorations.data.frame}()},
 \code{\link{decorations_groups}()},
 \code{\link{decorations_groups.data.frame}()},
-\code{\link{group_by_decorations.data.frame}()},
-\code{\link{redecorate}()},
-\code{\link{undecorate}()},
-\code{\link{undecorate.default}()}
+\code{\link{group_by_decorations.data.frame}()}
 }
-\concept{decorate}
-\keyword{internal}
+\concept{decorate_groups}

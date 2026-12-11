@@ -18,21 +18,10 @@ class of x
 By default, enscripts by returning the unmodified object.
 }
 \seealso{
-Other resolve: 
-\code{\link{desolve}()},
-\code{\link{desolve.classified}()},
-\code{\link{desolve.data.frame}()},
-\code{\link{desolve.decorated}()},
-\code{\link{desolve.default}()},
-\code{\link{desolve.dvec}()},
+Other enscript: 
+\code{\link{enscript}()},
 \code{\link{enscript.data.frame}()},
-\code{\link{resolve}()},
-\code{\link{resolve.classified}()},
-\code{\link{resolve.data.frame}()},
-\code{\link{resolve.decorated}()},
-\code{\link{resolve.default}()},
-\code{\link{resolve.dvec}()},
-\code{\link{resolve.factor}()}
+\code{\link{enscript.decorated}()}
 }
-\concept{resolve}
+\concept{enscript}
 \keyword{internal}

@@ -2,7 +2,7 @@
 % Please edit documentation in R/classified.R
 \name{classified}
 \alias{classified}
-\title{Classify Something}
+\title{Create Classified Objects}
 \usage{
 classified(x, ...)
 }
@@ -12,14 +12,61 @@ classified(x, ...)
 \item{...}{passed arguments}
 }
 \value{
-see methods
+typically "classified factor"
 }
 \description{
-Classifies something.
-Generic, with method \code{\link{classified.default}}
+Creates a "classified" object.  
+Generic, with method \code{\link{classified.default}}.
+The default method creates a factor with a "codelist"
+attribute that supports reversion to original values.
 }
 \examples{
-example(classified.default)
+
+library(tibble)
+library(magrittr)
+
+# We create some sample data, and decorate it.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+x \%<>\% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+# The decorations indicate that SEX is factor-like.
+# At the moment, it is numeric (effectively integer).
+# On resolve(), it becomes classified.
+
+x \%$\% SEX \%>\% str
+x \%>\% resolve \%$\% SEX \%>\% str
+x \%>\% resolve \%$\% SEX \%>\% class
+
+# Assuming one-to-one levels and labels, a classified factor
+# can be reverted to original form.
+
+x \%>\% resolve(SEX)
+x \%>\% resolve(SEX) \%>\% desolve(SEX)
+
 }
 \seealso{
 Other classified: 
@@ -34,11 +81,9 @@ Other classified:
 \code{\link{classified.default}()},
 \code{\link{classified.dvec}()},
 \code{\link{classified.factor}()},
-\code{\link{codify.default}()},
 \code{\link{desolve.classified}()},
 \code{\link{unclassified}()},
 \code{\link{unclassified.classified}()},
 \code{\link{unclassified.data.frame}()}
 }
 \concept{classified}
-\keyword{internal}

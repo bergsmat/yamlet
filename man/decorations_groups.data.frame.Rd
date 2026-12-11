@@ -38,22 +38,12 @@ rm(Theoph)
 
 }
 \seealso{
-Other decorate: 
-\code{\link{as_decorated}()},
-\code{\link{as_decorated.default}()},
-\code{\link{decorate}()},
-\code{\link{decorate.character}()},
-\code{\link{decorate.data.frame}()},
-\code{\link{decorate.list}()},
+Other decorate_groups: 
 \code{\link{decorate_groups}()},
 \code{\link{decorate_groups.data.frame}()},
-\code{\link{decorations}()},
-\code{\link{decorations.data.frame}()},
 \code{\link{decorations_groups}()},
 \code{\link{group_by_decorations}()},
-\code{\link{group_by_decorations.data.frame}()},
-\code{\link{redecorate}()},
-\code{\link{undecorate}()},
-\code{\link{undecorate.default}()}
+\code{\link{group_by_decorations.data.frame}()}
 }
-\concept{decorate}
+\concept{decorate_groups}
+\keyword{internal}

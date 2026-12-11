@@ -57,10 +57,10 @@ Other classified:
 \code{\link{classified.data.frame}()},
 \code{\link{classified.default}()},
 \code{\link{classified.dvec}()},
-\code{\link{codify.default}()},
 \code{\link{desolve.classified}()},
 \code{\link{unclassified}()},
 \code{\link{unclassified.classified}()},
 \code{\link{unclassified.data.frame}()}
 }
 \concept{classified}
+\keyword{internal}

@@ -13,26 +13,71 @@ decorate_groups(x, ...)
 }
 \description{
 Captures groups as decorations.  Generic, 
-with method \code{\link{decorate_groups.data.frame}}
+with method \code{\link{decorate_groups.data.frame}},
+which creates a sequentially-valued integer attribute 
+with name 'groups' for each corresponding column
+(after clearing all such existing designations).
+It is an error if not all such columns are present.
+Defaults to \code{groups(x)}. If no columns are 
+specified and x has no groups, x is returned
+with any existing column-level 'groups' attributes
+removed.
+}
+\examples{
+
+library(tibble)
+library(magrittr)
+library(dplyr)
+library(wrangle)
+
+# We create some sample data, and decorate it.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+x \%<>\% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+# We wish to declare that this data is grouped by
+# SUBJID, TIME, and EVID
+
+x \%<>\% decorate_groups(SUBJID, TIME, EVID)
+
+# We verify the groups.
+
+x \%>\% decorations_groups
+
+# We test the groups
+
+x \%>\% group_by_decorations \%>\% status
+
 }
 \seealso{
-Other decorate: 
-\code{\link{as_decorated}()},
-\code{\link{as_decorated.default}()},
-\code{\link{decorate}()},
-\code{\link{decorate.character}()},
-\code{\link{decorate.data.frame}()},
-\code{\link{decorate.list}()},
+Other decorate_groups: 
 \code{\link{decorate_groups.data.frame}()},
-\code{\link{decorations}()},
-\code{\link{decorations.data.frame}()},
 \code{\link{decorations_groups}()},
 \code{\link{decorations_groups.data.frame}()},
 \code{\link{group_by_decorations}()},
-\code{\link{group_by_decorations.data.frame}()},
-\code{\link{redecorate}()},
-\code{\link{undecorate}()},
-\code{\link{undecorate.default}()}
+\code{\link{group_by_decorations.data.frame}()}
 }
-\concept{decorate}
-\keyword{internal}
+\concept{decorate_groups}

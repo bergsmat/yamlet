@@ -2,7 +2,7 @@
 % Please edit documentation in R/parseable.R
 \name{is_parseable.default}
 \alias{is_parseable.default}
-\title{Check Something is Parseable as Units by Default}
+\title{Check Something is Parseable as Units}
 \usage{
 \method{is_parseable}{default}(x, ...)
 }
@@ -18,45 +18,21 @@ logical
 Checks if something is parseable as units.
 Tests against the udunits library in \pkg{units}.
 See \code{\link[units]{as_units}}.
-See also \code{\link[units]{install_unit}}
+See also \code{\link{declare_unit}}
 for finer control.
 }
 \examples{
 is_parseable(c('kg/m2','kg/m^2','kg.m/s2','µg/L'))
 is_parseable('foo')
-library(units)
-install_unit('foo')
+declare_unit('foo')
 is_parseable('foo')
 
 }
 \seealso{
 Other parseable: 
+\code{\link{declare_unit}()},
+\code{\link{declare_unit.default}()},
 \code{\link{is_parseable}()}
-
-Other interface: 
-\code{\link{canonical.decorated}()},
-\code{\link{classified.data.frame}()},
-\code{\link{decorate.character}()},
-\code{\link{decorate.data.frame}()},
-\code{\link{desolve.decorated}()},
-\code{\link{enscript.decorated}()},
-\code{\link{ggplot.decorated}()},
-\code{\link{io_csv.character}()},
-\code{\link{io_csv.data.frame}()},
-\code{\link{io_res.character}()},
-\code{\link{io_res.decorated}()},
-\code{\link{io_table.character}()},
-\code{\link{io_table.data.frame}()},
-\code{\link{io_yamlet.character}()},
-\code{\link{io_yamlet.data.frame}()},
-\code{\link{mimic.default}()},
-\code{\link{modify.default}()},
-\code{\link{promote.list}()},
-\code{\link{read_yamlet}()},
-\code{\link{resolve.decorated}()},
-\code{\link{selected.default}()},
-\code{\link{write_yamlet}()}
 }
-\concept{interface}
 \concept{parseable}
 \keyword{internal}

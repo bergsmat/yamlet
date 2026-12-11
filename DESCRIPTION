@@ -1,27 +1,27 @@
 Package: yamlet
 Type: Package
-Title: Versatile Curation of Table Metadata
-Version: 1.5.1
+Title: Integrated Variable Metadata
+Version: 1.5.3
 Authors@R: person(given = "Tim",
                   family = "Bergsma",
                   role = c("aut", "cre"),
                   email = "bergsmat@gmail.com")
 Maintainer: Tim Bergsma <bergsmat@gmail.com>
 BugReports: https://github.com/bergsmat/yamlet/issues
-Description: A YAML-based
- mechanism for working with table metadata. Supports
+Description: A YAML-based approach for handling variable metadata. Supports
  compact syntax for creating, modifying, viewing, exporting,
- importing, displaying, and plotting metadata coded as column 
+ importing, displaying, and plotting metadata implemented as column 
  attributes. The 'yamlet' dialect is valid 'YAML' with
  defaults and conventions chosen to improve readability. 
- See ?yamlet, ?decorate, ?modify, ?io_csv, and ?ggplot.decorated.
+ See ?yamlet for an explanation of syntax.
+ See vignette("yamlet") for a quick-start guide.
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
 Imports: yaml, csv (>= 0.6.2), encode, units, spork (>= 0.3.3),
  ggplot2 (>= 4.0.1), scales, dplyr (>= 1.1.0), rlang, xtable, tidyr, vctrs, pillar, knitr
 RoxygenNote: 7.3.3
-VignetteBuilder: knitr
+VignetteBuilder: knitr, quarto
 Suggests: testthat (>= 2.1.0), magrittr, table1, rmarkdown, gridExtra, 
- haven, tablet (>= 0.6.8), kableExtra, metaplot
+ haven, tablet (>= 0.6.8), kableExtra, metaplot, quarto, tibble, wrangle
 URL: https://bergsmat.github.io/yamlet/

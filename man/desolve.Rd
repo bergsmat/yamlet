@@ -2,7 +2,7 @@
 % Please edit documentation in R/desolve.R
 \name{desolve}
 \alias{desolve}
-\title{Desolve Guide}
+\title{Undo Effects of Resolve}
 \usage{
 desolve(x, ...)
 }
@@ -20,26 +20,60 @@ Generic, with methods
 \code{\link{desolve.decorated}},
 \code{\link{desolve.classified}}, and 
 \code{\link{desolve.dvec}}.
+This is the reverse of \code{\link{resolve}}.
 }
 \examples{
-example(resolve.decorated)
+
+library(tibble)
+library(magrittr)
+
+# We create some sample data, and decorate it.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+x \%<>\% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+# We display x.
+x
+
+# We display the resolved form, then switch back.
+x \%<>\% resolve
+x
+
+x \%<>\% desolve
+x
+
+
+
 }
 \seealso{
-Other resolve: 
+Other desolve: 
 \code{\link{desolve.classified}()},
 \code{\link{desolve.data.frame}()},
 \code{\link{desolve.decorated}()},
 \code{\link{desolve.default}()},
-\code{\link{desolve.dvec}()},
-\code{\link{enscript.data.frame}()},
-\code{\link{enscript.default}()},
-\code{\link{resolve}()},
-\code{\link{resolve.classified}()},
-\code{\link{resolve.data.frame}()},
-\code{\link{resolve.decorated}()},
-\code{\link{resolve.default}()},
-\code{\link{resolve.dvec}()},
-\code{\link{resolve.factor}()}
+\code{\link{desolve.dvec}()}
 }
-\concept{resolve}
-\keyword{internal}
+\concept{desolve}

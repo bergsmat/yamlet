@@ -2,7 +2,7 @@
 % Please edit documentation in R/classified.R
 \name{codify}
 \alias{codify}
-\title{Convert to Codes}
+\title{Convert Levels to Integer Codes}
 \usage{
 codify(x, ...)
 }
@@ -12,14 +12,48 @@ codify(x, ...)
 \item{...}{passed arguments}
 }
 \value{
-see methods
+typically integer
 }
 \description{
-Converts to Codes.
-Generic, with method \code{\link{codify.default}}
+Converts levels to integer codes.
+Generic, with method \code{\link{codify.default}}.
+Character, factor, and classified variables
+are replaced with integers (optionally with an offset)
+while documenting decodes in a codelist.
+codify() supplies codes for decodes; 
+see also \code{\link{mimic}}, which supplies
+decodes for codes.
 }
 \examples{
-example(codify.default)
+
+library(tibble)
+library(magrittr)
+
+# We create some sample data.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+# We create a simple integer representation for SUBJID, 
+# offset by 1000.
+
+x$SUBJID \%<>\% codify(1000)
+x
+x \%>\% decorations(SUBJID)
+
+
+}
+\seealso{
+Other codify: 
+\code{\link{codify.default}()}
 }
 \concept{codify}
-\keyword{internal}

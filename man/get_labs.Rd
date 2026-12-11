@@ -16,3 +16,4 @@ This function is an abstraction that supports new vs old approaches,
 solely for yamlet's interests.
 See https://github.com/tidyverse/ggplot2/pull/6078.
 }
+\keyword{internal}

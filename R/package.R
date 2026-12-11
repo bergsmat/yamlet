@@ -1,20 +1,38 @@
-#' yamlet: Versatile Curation of Table Metadata
+#' Yamlet Syntax
 #'
-#' The \pkg{yamlet} package supports storage and retrieval of table
+#' The \pkg{yamlet} package supports manipulation of variable
 #' metadata in yaml format.  The most important function
-#' is \code{\link{decorate.character}}: it lets you 'decorate'
-#' your data by attaching attributes retrieved from a file in
+#' is \code{\link{decorate}}: it lets you 'decorate'
+#' your data by attaching attributes coded in
 #' yaml format.  Typically your data will be of class
 #' 'data.frame', but it could be anything that is essentially
 #' a named list.
+#' 
+#' Below is an overview of the yamlet syntax itself.  
+#' For a quick start guide, see the 
+#' \href{../doc/yamlet.html}{yamlet vignette}.
+#' 
+#' @section Definitions:
 #'
-#' @section Storage Format:
+#' The meaning of "metadata" depends on context.  Here we use it
+#' to mean the attributes of variables in a collection, e.g. columns
+#' of a data.frame.  The most common attributes include: (1) a descriptive
+#' label for the variable itself and (2) a guide to the interpretation
+#' of the variable. The guide typically consists of units for 
+#' continuous variables, or a list (in preferred order) of 
+#' possible values (levels) for a categorical variable. Optionally,
+#' the levels may have descriptive labels.
+#' 
 #'
-#' Storage format for 'yamlet' is a text file containing
-#' well-formed yaml.  Technically, it is a map of sequences.
-#' Though well formed, it need not be complete: attributes
-#' or their names may be missing.
+#' @section Syntax:
 #'
+#' Yamlet syntax is a subset of well-formed YAML.
+#' Technically, it is a map of sequences.
+#' It need not be complete: attributes
+#' or their names may be missing. You could
+#' store yamlet specifications in a file to be read in,
+#' or embedded directly in an R script (more common).
+#' 
 #' In the simplest case, the data specification consists
 #' of a list of column (item) names, followed by semicolons.
 #' Perhaps you only have one column:
@@ -65,31 +83,45 @@
 #'
 #' Notice that stored yamlet can be informationally defective
 #' while syntactically correct. If you don't know an item
-#' key at the time of data authoring, you can omit it:
+#' key at the time of data authoring, you can omit it.
+#' Here, we know that 'race' can have a value of 2, but we're
+#' not sure yet what that means:
 #'
 #' \code{race: [race, [white: 0, black: 1, 2, asian: 3 ]]}
 #'
-#' Or perhaps you know the key but not the value:
+#' Or perhaps you know the key but not the value.
+#' Below, we know that race may be 'other', but we're
+#' not sure what recorded value will correspond to that:
 #'
 #' \code{race: [race, [white: 0, black: 1, asian: 2, ? other ]]}
 #'
 #' Notice that \code{race} is factor-like; the factor sequence
-#' is nested within the attribute sequence. Equivalently:
+#' is nested within the attribute sequence. Here we repeat
+#' the specification with explicit attribute labels to 
+#' make the point clearer. Notice the two closing square brackets!
 #'
 #' \code{race: [label: race, guide: [white: 0, black: 1, asian: 2, ? other ]]}
 #'
-#' If you have a codelist of length one, you should still enclose it in brackets:
+#' If you have a codelist of length one, you should still enclose it in brackets.
+#' It looks a little strange, but it signals that this variable should
+#' be considered factor-like: especially important for integer levels, which
+#' could otherwise be treated as numeric.
 #'
 #' \code{sex: [Sex, [ M ]]}
+#' 
+#' If you have a variable with too many values to enumerate,
+#' you can still signal that it is factor-like by using empty 
+#' square brackets.  This tells the tools to accept all incoming
+#' values and coerce to factor where appropriate:
+#' 
+#' \code{subjid: [ Subject Identifier, [] ]}
 #'
-#' To get started using yamlet, see \code{?as_yamlet.character} and
-#' examples there. See also \code{?decorate} which adds yamlet
-#' values to corresponding items in your data. See also \code{?print.decorated}
-#' which uses label attributes, if present, as axis labels.
+#' Caution!  Remember to quote a literal value of yes, no, y, n, true false, 
+#' on, off, or any of these capitalized, or any of these as all-caps. 
+#' Otherwise they will be converted to TRUE or FALSE by the yaml parser.
 #'
-#' Note: the quinidine and phenobarb datasets in the examples
-#' are borrowed from \pkg{nlme} (\code{?Quinidine}, \code{?Phenobarb}),
-#' with some reorganization.
+#' To get started using yamlet, see see the 
+#' \href{../doc/yamlet.html}{yamlet vignette} mentioned above.
 #'
 #' @docType package
 #' @name yamlet

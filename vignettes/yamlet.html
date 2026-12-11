@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Getting Started with Yamlet</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Getting Started with Yamlet</h1>
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+  <li><a href="#a-first-example" id="toc-a-first-example">A first example</a></li>
+  <li><a href="#next-steps" id="toc-next-steps">Next steps</a></li>
+  </ul>
+</nav>
+<h2 id="introduction">Introduction</h2>
+<p>In data science, it is easy for metadata to get separated from the variables it describes. Yamlet provides a platform-neutral mechanism for linking this metadata to the variables themselves. Disciplined use leads to variables that remain well-described throughout – and outside of – the original context.</p>
+<p>In an R script (or similar), “decorating” a data.frame with yamlet-coded text creates column attributes (labels, units, etc.) that generally persist until removed. Saving to storage with <code>io_csv()</code>, creates the expected csv file, but also a companion yaml file with the same base name. The yaml file stores the decorations in the same format as the original text. Reading the file (also with <code>io_csv()</code>) recovers the data and reconstitutes the attributes.</p>
+<h2 id="a-first-example">A first example</h2>
+<p>To illustrate, we create some sample data. What follows is a minimal pharmacometric dataset, where each record is an event from a drug trial. Event types are either doses (<code>EVID == 1</code>) or observations of drug concentration in the test subject’s blood plasma (<code>EVID == 2</code>).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>SUBJID,  <span class="sc">~</span>STUDY, <span class="sc">~</span>AGE, <span class="sc">~</span>SEX, <span class="sc">~</span>WT, <span class="sc">~</span>TIME, <span class="sc">~</span>EVID, <span class="sc">~</span>AMT, <span class="sc">~</span>DV,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-01&#39;</span>, <span class="dv">101</span>,    <span class="dv">45</span>,   <span class="dv">0</span>,    <span class="dv">70</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">20</span>,   <span class="cn">NA</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-01&#39;</span>, <span class="dv">101</span>,    <span class="dv">45</span>,   <span class="dv">0</span>,    <span class="dv">70</span>,  <span class="dv">1</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">1</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-02&#39;</span>, <span class="dv">101</span>,    <span class="dv">50</span>,   <span class="dv">1</span>,    <span class="dv">75</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">20</span>,   <span class="cn">NA</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-02&#39;</span>, <span class="dv">101</span>,    <span class="dv">50</span>,   <span class="dv">1</span>,    <span class="dv">75</span>,  <span class="dv">2</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,   <span class="dv">10</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-01&#39;</span>, <span class="dv">201</span>,    <span class="dv">55</span>,   <span class="dv">1</span>,    <span class="dv">80</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">20</span>,   <span class="cn">NA</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-01&#39;</span>, <span class="dv">201</span>,    <span class="dv">55</span>,   <span class="dv">1</span>,    <span class="dv">80</span>,  <span class="dv">4</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">5</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-02&#39;</span>, <span class="dv">201</span>,    <span class="dv">35</span>,   <span class="dv">0</span>,    <span class="dv">65</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">20</span>,   <span class="cn">NA</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-02&#39;</span>, <span class="dv">201</span>,    <span class="dv">35</span>,   <span class="dv">0</span>,    <span class="dv">65</span>,  <span class="dv">8</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">3</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<p>We need to capture the labels, units, and “decodes” for these columns. How will future users (maybe us) know what the values of EVID mean? Or the units of WT? We decorate the data.frame, and write it to storage. Decorations consist of just a column label, or perhaps a comma-separated list (in square brackets) consisting of a label and a guide. See <code>?yamlet</code> for further details.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&lt;&gt;%</span> <span class="fu">decorate</span>(<span class="st">&#39;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">SUBJID: Subject Identifier</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">STUDY:  Study Identifier</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">AGE:    [ Age, year ]</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">SEX:    [ Sex, [ Male: 1, Female: 0 ]]</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">WT:     [ Baseline Body Weight, kg ]</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">TIME:   [ Time Since First Dose, h ]</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">AMT:    [ Dose Amount, mg ]</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">DV:     [ Drug Concentration, ng/mL ]</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>filename <span class="ot">&lt;-</span> x <span class="sc">%&gt;%</span> <span class="fu">io_csv</span>(<span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&#39;.csv&#39;</span>))</span></code></pre></div>
+</div>
+<p>Now we have all our data and metadata both in memory (as x) and in storage, as a pair of files (one csv, one yaml). The function <code>io_csv()</code> knows from argument context whether it should read or write. We pass <code>filename</code> to get our data back, overwriting x with identical values (unnecessary, but illustrative!).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">io_csv</span>(filename)</span></code></pre></div>
+</div>
+<p>Printing x works as expected. But <code>resolve(x)</code> converts categorically-decorated variables to factors …</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resolve</span>(x)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  SUBJID STUDY AGE    SEX WT TIME        EVID AMT DV
+1 101-01   101  45 Female 70    0        Dose  20 NA
+2 101-01   101  45 Female 70    1 Observation  NA  1
+3 101-02   101  50   Male 75    0        Dose  20 NA
+4 101-02   101  50   Male 75    2 Observation  NA 10
+5 201-01   201  55   Male 80    0        Dose  20 NA
+6 201-01   201  55   Male 80    4 Observation  NA  5
+7 201-02   201  35 Female 65    0        Dose  20 NA
+8 201-02   201  35 Female 65    8 Observation  NA  3</code></pre>
+</div>
+</div>
+<p>… and creates useful titles for continuous variables, which can be displayed with <code>decorations()</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">decorations</span>(<span class="fu">resolve</span>(x))</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- SUBJID
+ - label: Subject Identifier
+- STUDY
+ - label: Study Identifier
+- AGE
+ - label: Age
+ - units: year
+ - title: Age (year)
+- SEX
+ - label: Sex
+ - codelist
+  - 1: Male
+  - 0: Female
+- WT
+ - label: Baseline Body Weight
+ - units: kg
+ - title: Baseline Body Weight (kg)
+- TIME
+ - label: Time Since First Dose
+ - units: h
+ - title: Time Since First Dose (h)
+- EVID
+ - label: Event Type
+ - codelist
+  - 0: Observation
+  - 1: Dose
+- AMT
+ - label: Dose Amount
+ - units: mg
+ - title: Dose Amount (mg)
+- DV
+ - label: Drug Concentration
+ - units: ng/mL
+ - title: Drug Concentration (ng/mL)</code></pre>
+</div>
+</div>
+<p>Explicit decorations can simplify creation of well-documented, consistent figures and tables. For instance, <code>ggplot</code> “knows” what to do with them, so you don’t need separate (possibly conflicting) axis labels.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(EVID <span class="sc">==</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  resolve <span class="sc">%&gt;%</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(TIME, DV, <span class="at">color =</span> SEX)) <span class="sc">+</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img role="img" src="data:image/png;base64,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" width="353"></p>
+</figure>
+</div>
+</div>
+</div>
+<h2 id="next-steps">Next steps</h2>
+<p>See <a href="../help/yamlet">Yamlet Syntax</a> for details on formatting metadata. See the <a href="../html/00Index.html">function index</a> to browse the main functions.</p>
+
+
+
+
+
+</body></html>

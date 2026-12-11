@@ -5,10 +5,8 @@ globalVariables(c('_yamlet_ymin','_yamlet_ymax','_yamlet_xmin','_yamlet_xmax'))
 #' ranges for x and y axes. Can be used meaningfully with
 #' \code{+ facet_wrap(scales = 'free' ...)}.
 #' @return ggplot_isometric
-#' @seealso ggplot_add.ggplot_isometric
 #' @export
-#' @keywords internal
-#' @family isometric
+#' @family metric
 #' @param expand amount of scale expansion to allow, e.g. 0.05 (default 0 for best fidelity)
 #' @examples
 #' library(magrittr)
@@ -22,13 +20,12 @@ isometric <- function(expand = 0)structure(list(expand = expand), class = 'ggplo
 #' 
 #' Adds isometry to plot object.
 #' @return gg
-#' @seealso isometric
 #' @export
 #' @keywords internal
 #' @importFrom ggplot2 ggplot_add theme geom_blank aes ggplot_build coord_fixed
 #' @importFrom rlang sym
 #' @method ggplot_add ggplot_isometric
-#' @family isometric
+#' @family metric
 #' @examples
 #' example(isometric)
 ggplot_add.ggplot_isometric <- function(object, plot, object_name, ...) {
@@ -92,10 +89,8 @@ ggplot_add.ggplot_isometric <- function(object, plot, object_name, ...) {
 #' 
 #' Enforces symmetric plot design: y axis includes opposites of the range of the data.
 #' @return ggplot_symmetric
-#' @seealso ggplot_add.ggplot_symmetric
 #' @export
-#' @keywords internal
-#' @family isometric
+#' @family metric
 #' @param expand amount of scale expansion to allow, e.g. 0.05 (default 0 for best fidelity)
 #' @examples
 #' library(magrittr)
@@ -109,12 +104,11 @@ symmetric <- function(expand = c(top = FALSE, bottom = FALSE))structure(list(exp
 #' 
 #' Adds y axis symmetry to plot object.
 #' @return gg
-#' @seealso symmetric
 #' @export
 #' @keywords internal
 #' @importFrom ggplot2 ggplot_add expand_limits
 #' @method ggplot_add ggplot_symmetric
-#' @family isometric
+#' @family metric
 #' @examples
 #' example(symmetric)
 

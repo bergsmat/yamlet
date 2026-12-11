@@ -616,6 +616,7 @@ as.data.frame.dvec <- function (x, row.names = NULL, optional = FALSE, ..., nm =
 #' @param ... ignored
 #' @param preserve attributes to preserve; just label by default (class and units are handled implicitly)
 #' @export
+#' @keywords internal
 #' @examples 
 #' library(magrittr)
 #' a <- data.frame(id = 1:4, wt = c(70, 80, 70, 80), sex = c(0,1,0,1))
@@ -647,6 +648,7 @@ units::as_units
 #' @param x units
 #' @param ... passed arguments
 #' @export
+#' @keywords internal
 #' @importFrom units drop_units
 #' @examples 
 #' library(magrittr)
@@ -694,6 +696,7 @@ vctrs::vec_ptype_abbr
 #' Tests whether x inherits 'dvec'.
 #' @param x object
 #' @export
+#' @keywords internal
 #' @return logical
 #' @examples 
 #' is_dvec(1L)

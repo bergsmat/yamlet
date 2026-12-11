@@ -12,14 +12,73 @@ modify(x, ...)
 \item{...}{passed arguments}
 }
 \value{
-see methods
+same as x
 }
 \description{
 Modifies the attributes of indicated components.
 Generic, with method \code{\link{modify.default}}.
+Modifies the attributes of each indicated element
+(all elements by default).  Tries to assign the value of an expression
+to the supplied label, with existing attributes
+and the object itself (.) available as arguments.
+Gives a warning if the supplied label is considered reserved.
+Intends to support anything with one or more non-empty names.
+}
+\details{
+The name of the component itself is available during assignments as
+attribute 'name' (any pre-existing attribute 'name' is temporarily masked).
+After all assignments are complete, the value of 'name' is enforced at the object level.
+Thus, \code{modify()} expressions can modify component names.  
+
+In effect, \code{modify()} is an iterating programming environment for 
+attributes (including column name), with those attributes and the data 
+itself available as inputs. Unlike \code{\link[dplyr]{mutate}}, neighboring 
+columns are not visible during assignments. Data masking works; see examples
+for \code{\link{modify.default}}.
 }
 \examples{
-example(modify.default)
+library(tibble)
+library(magrittr)
+library(dplyr)
+library(kableExtra)
+
+# We create some sample data, and decorate it.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+x \%<>\% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+x \%>\%
+  select(-AMT) \%>\%                          # (non-informative)
+  resolve \%>\%                               # render decodes, units
+  modify(                                   # works with names, attributes
+    AGE, WT, TIME, DV,                      # continuous vars
+    name = paste0(name, ' (', units, ')')   # replace column name
+  ) \%>\%
+  kbl(booktabs = TRUE) \%>\%
+  kable_classic
 }
 \seealso{
 Other modify: 
@@ -29,4 +88,3 @@ Other modify:
 \code{\link{selected.default}()}
 }
 \concept{modify}
-\keyword{internal}

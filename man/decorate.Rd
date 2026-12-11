@@ -15,16 +15,43 @@ decorate(x, ...)
 a list-like object, typically data.frame
 }
 \description{
-Decorates a list-like object. Generic.
-See \code{\link{decorate.character}}.
+Decorates a list-like object. 
+Generic, with method \code{\link{decorate.data.frame}}.
 }
 \examples{
-library(csv)
-file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
-x <- decorate(as.csv(file))
-identical(decorate(as.csv(file)), decorate(file))
-decorations(x)
+library(tibble)
+library(magrittr)
 
+# We create some sample data.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+# We supply decorations in yamlet syntax.  See ?yamlet.
+# Alternatively, supply path to a file containing the decorations.
+
+x \%<>\% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
 
 }
 \seealso{
@@ -34,17 +61,9 @@ Other decorate:
 \code{\link{decorate.character}()},
 \code{\link{decorate.data.frame}()},
 \code{\link{decorate.list}()},
-\code{\link{decorate_groups}()},
-\code{\link{decorate_groups.data.frame}()},
 \code{\link{decorations}()},
 \code{\link{decorations.data.frame}()},
-\code{\link{decorations_groups}()},
-\code{\link{decorations_groups.data.frame}()},
-\code{\link{group_by_decorations}()},
-\code{\link{group_by_decorations.data.frame}()},
-\code{\link{redecorate}()},
 \code{\link{undecorate}()},
 \code{\link{undecorate.default}()}
 }
 \concept{decorate}
-\keyword{internal}

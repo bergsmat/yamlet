@@ -2,7 +2,7 @@
 % Please edit documentation in R/parseable.R
 \name{is_parseable}
 \alias{is_parseable}
-\title{Check Parseable as Units}
+\title{Check that Something is Units}
 \usage{
 is_parseable(x, ...)
 }
@@ -12,18 +12,29 @@ is_parseable(x, ...)
 \item{...}{passed arguments}
 }
 \value{
-see methods
+logical
 }
 \description{
 Checks if something is parseable as units.
-Generic, with default method.
+The function \code{resolve()} tries to guess
+whether a 'guide' attribute is recognized
+as units.  It checks the 'units' package
+for known examples. Something unusual
+like 'IU' (international units) is likely
+not listed by default.  You can add it
+yourself, as illustrated in the examples
+below.
 }
 \examples{
-example(is_parseable.character)
+is_parseable(c('kg/m2','kg/m^2','kg.m/s2','µg/L')) # yes
+is_parseable('foo')                                # no
+declare_unit('foo')
+is_parseable('foo')                                # yes
 }
 \seealso{
 Other parseable: 
+\code{\link{declare_unit}()},
+\code{\link{declare_unit.default}()},
 \code{\link{is_parseable.default}()}
 }
 \concept{parseable}
-\keyword{internal}

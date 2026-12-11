@@ -2,7 +2,7 @@
 % Please edit documentation in R/decorate.R
 \name{undecorate.default}
 \alias{undecorate.default}
-\title{Undecorate by Default}
+\title{Undecorate}
 \usage{
 \method{undecorate}{default}(x, as.is = TRUE, ...)
 }
@@ -34,15 +34,9 @@ Other decorate:
 \code{\link{decorate.character}()},
 \code{\link{decorate.data.frame}()},
 \code{\link{decorate.list}()},
-\code{\link{decorate_groups}()},
-\code{\link{decorate_groups.data.frame}()},
 \code{\link{decorations}()},
 \code{\link{decorations.data.frame}()},
-\code{\link{decorations_groups}()},
-\code{\link{decorations_groups.data.frame}()},
-\code{\link{group_by_decorations}()},
-\code{\link{group_by_decorations.data.frame}()},
-\code{\link{redecorate}()},
 \code{\link{undecorate}()}
 }
 \concept{decorate}
+\keyword{internal}

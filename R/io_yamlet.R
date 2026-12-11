@@ -34,8 +34,7 @@ io_yamlet <- function(x, ...)UseMethod('io_yamlet')
 #' @export
 #' @keywords internal
 #' @family io
-#' @family interface
-#' @seealso \code{\link{decorate.list}}
+# @seealso \code{\link{decorate.list}}
 #' @return yamlet: a named list with default keys applied
 #' @examples
 #' example(io_yamlet)
@@ -113,7 +112,6 @@ io_yamlet.yamlet <- function(
 #' @param ... passed to \code{\link{as_yamlet}}
 #' @export
 #' @keywords internal
-#' @family interface
 #' @family io
 #' @return invisible description of con: i.e., a file path
 #' @examples

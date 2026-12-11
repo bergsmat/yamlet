@@ -22,12 +22,10 @@ Generic, with method \code{\link{enscript.default}}.
 example(enscript.default)
 }
 \seealso{
-modify.default
-
-as_spork
-
 Other enscript: 
-\code{\link{enscript.decorated}()}
+\code{\link{enscript.data.frame}()},
+\code{\link{enscript.decorated}()},
+\code{\link{enscript.default}()}
 }
 \concept{enscript}
 \keyword{internal}

@@ -2,7 +2,7 @@
 % Please edit documentation in R/classified.R
 \name{codify.default}
 \alias{codify.default}
-\title{Convert to Codes by Default}
+\title{Convert to Codes}
 \usage{
 \method{codify}{default}(
   x,
@@ -24,7 +24,7 @@
 integer (possibly of class dvec)
 }
 \description{
-Reduces x integer codes with appropriate decorations.
+Reduces x to integer codes with appropriate decorations.
 Result is like \code{as.integer(as.numeric(x)) + offset}
 but has a guide attribute: a list of integers 
 whose names are the original levels of x.
@@ -62,24 +62,8 @@ c('knife','fork','spoon') \%>\%
 
 }
 \seealso{
-as.integer.classified mimic
-
-Other classified: 
-\code{\link{[.classified}()},
-\code{\link{[<-.classified}()},
-\code{\link{[[.classified}()},
-\code{\link{[[<-.classified}()},
-\code{\link{as.integer.classified}()},
-\code{\link{c.classified}()},
-\code{\link{classified}()},
-\code{\link{classified.classified}()},
-\code{\link{classified.data.frame}()},
-\code{\link{classified.default}()},
-\code{\link{classified.dvec}()},
-\code{\link{classified.factor}()},
-\code{\link{desolve.classified}()},
-\code{\link{unclassified}()},
-\code{\link{unclassified.classified}()},
-\code{\link{unclassified.data.frame}()}
+Other codify: 
+\code{\link{codify}()}
 }
-\concept{classified}
+\concept{codify}
+\keyword{internal}

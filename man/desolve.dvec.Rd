@@ -31,21 +31,12 @@ x \%>\% resolve \%>\% str
 x \%>\% resolve \%>\% desolve \%>\% str
 }
 \seealso{
-Other resolve: 
+Other desolve: 
 \code{\link{desolve}()},
 \code{\link{desolve.classified}()},
 \code{\link{desolve.data.frame}()},
 \code{\link{desolve.decorated}()},
-\code{\link{desolve.default}()},
-\code{\link{enscript.data.frame}()},
-\code{\link{enscript.default}()},
-\code{\link{resolve}()},
-\code{\link{resolve.classified}()},
-\code{\link{resolve.data.frame}()},
-\code{\link{resolve.decorated}()},
-\code{\link{resolve.default}()},
-\code{\link{resolve.dvec}()},
-\code{\link{resolve.factor}()}
+\code{\link{desolve.default}()}
 
 Other dvec: 
 \code{\link{[.dvec}()},
@@ -73,6 +64,6 @@ Other dvec:
 \code{\link{resolve.factor}()},
 \code{\link{unclassified.dvec}()}
 }
+\concept{desolve}
 \concept{dvec}
-\concept{resolve}
 \keyword{internal}

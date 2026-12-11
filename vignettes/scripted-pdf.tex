@@ -1,10 +1,12 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-%
 \documentclass[
 ]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -35,8 +37,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\usepackage[margin=1in]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -95,7 +95,6 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{booktabs, longtable, array, multirow, wrapfig, float, colortbl, pdflscape, tabu, threeparttable, threeparttablex, makecell, xcolor, upgreek}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -114,6 +113,10 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={Scripted PDF},
   pdfauthor={Tim Bergsma},
@@ -122,7 +125,7 @@
 
 \title{Scripted PDF}
 \author{Tim Bergsma}
-\date{2026-01-09}
+\date{2026-12-11}
 
 \begin{document}
 \maketitle
@@ -204,16 +207,16 @@ How does this look when we plot it?
 By default, we get verbatim labels and units as substitutes for column
 names.
 
-Next, we use \texttt{enscript()} instead of \texttt{resolve()} to
-indicate that the labels should be understood as potentially having
-subscripts and superscripts. For this to work well, units should be
-constructed using *, /, and \^{} (even though the ``units'' package
-supports other encodings).
+Next, we use \texttt{resolve(...,\ scripted\ =\ TRUE)} instead of
+\texttt{resolve()} to indicate that the labels should be understood as
+potentially having subscripts and superscripts. For this to work well,
+units should be constructed using *, /, and \^{} (even though the
+``units'' package supports other encodings).
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{x }\SpecialCharTok{\%\textgreater{}\%} 
-\NormalTok{  enscript }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{resolve}\NormalTok{(}\AttributeTok{scripted =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
   \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(time, work, }\AttributeTok{color =}\NormalTok{ group, }\AttributeTok{shape =}\NormalTok{ set)) }\SpecialCharTok{+} 
   \FunctionTok{facet\_grid}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ group) }\SpecialCharTok{+}
   \FunctionTok{geom\_point}\NormalTok{()}
@@ -222,15 +225,15 @@ supports other encodings).
 
 \includegraphics[width=0.5\linewidth]{C:/project/devel/yamlet/vignettes/scripted-pdf_files/figure-latex/unnamed-chunk-5-1}
 
-In the background, \texttt{enscript()} is writing \textbf{expression}
-and \textbf{plotmath} attributes (consumed by \texttt{ggplot()} ) and
-\textbf{title} attributes (consumed by \texttt{tablet()} ). We
-illustrate the latter.
+In the background, \texttt{resolve(...,\ scripted\ =\ TRUE)} is writing
+\textbf{expression} and \textbf{plotmath} attributes (consumed by
+\texttt{ggplot()} ) and \textbf{title} attributes (consumed by
+\texttt{tablet()} ). We illustrate the latter.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{x }\SpecialCharTok{\%\textgreater{}\%} 
-\NormalTok{  enscript }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{resolve}\NormalTok{(}\AttributeTok{scripted =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
   \FunctionTok{group\_by}\NormalTok{(group, set) }\SpecialCharTok{\%\textgreater{}\%}
 \NormalTok{  tablet }\SpecialCharTok{\%\textgreater{}\%}
 \NormalTok{  as\_kable}
@@ -241,18 +244,18 @@ illustrate the latter.
 \toprule
 \multicolumn{1}{c}{ } & \multicolumn{2}{c}{\makecell[c]{\(\mathrm{\textrm{Second}}\)\\\(\mathrm{\textrm{Group}{}^{ \textrm{\scriptsize *}}}\)}} & \multicolumn{2}{c}{\makecell[c]{\(\mathrm{\textrm{First}}\)\\\(\mathrm{\textrm{Group}{}^{\textrm{\scriptsize \#}}}\)}} & \multicolumn{1}{c}{ } \\
 \cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
-  & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\upgamma}\)}}\)\\(N = 3)} & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\updelta}\)}}\)\\(N = 2)} & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\upgamma}\)}}\)\\(N = 2)} & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\updelta}\)}}\)\\(N = 3)} & \makecell[c]{All\\(N = 10)}\\
+  & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\upgamma}\)}}\)\\(N = 3)} & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\updelta}\)}}\)\\(N = 2)} & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\upgamma}\)}}\)\\(N = 2)} & \makecell[c]{\(\mathrm{\textrm{\(\mathrm{\updelta}\)}}\)\\(N = 3)} & \makecell[c]{{}All\\(N = 10)}\\
 \midrule
 \addlinespace[0.3em]
 \multicolumn{6}{l}{\textbf{\(\mathrm{\textrm{Time}{}_{\textrm{\scriptsize cum}}{}^{\textrm{\scriptsize \(\mathrm{\upalpha}\)}} \textrm{ } \textrm{(h)}}\)}}\\
-\hspace{1em}Mean (SD) & 8 (2) & 3 (1.41) & 8 (1.41) & 3 (2) & 5.5 (3.03)\\
-\hspace{1em}Median (range) & 8 (6, 10) & 3 (2, 4) & 8 (7, 9) & 3 (1, 5) & 5.5 (1, 10)\\
-\hspace{1em}Missing & 0 & 0 & 0 & 0 & \vphantom{1} 0\\
+\hspace{1em}{}Mean (SD) & {}8 (2) & {}3 (1.41) & {}8 (1.41) & {}3 (2) & {}5.5 (3.03)\\
+\hspace{1em}{}Median (range) & {}8 (6, 10) & {}3 (2, 4) & {}8 (7, 9) & {}3 (1, 5) & {}5.5 (1, 10)\\
+\hspace{1em}{}Missing & {}0 & {}0 & {}0 & {}0 & \vphantom{1} {}0\\
 \addlinespace[0.3em]
 \multicolumn{6}{l}{\textbf{\makecell[l]{\(\mathrm{\textrm{Work}{}_{\textrm{\scriptsize total}{}_{\textrm{\tiny obs}}}}\)\\\(\mathrm{\textrm{ } \textrm{(kg} {\cdot} \textrm{m}{}^{\textrm{\scriptsize 2}} \textrm{/s}{}^{\textrm{\scriptsize 2}} \textrm{)}}\)}}}\\
-\hspace{1em}Mean (SD) & 23 (8.47) & 5.41 (3.66) & 22.8 (6) & 5.79 (5.12) & 14.3 (10.5)\\
-\hspace{1em}Median (range) & 22.6 (14.7, 31.6) & 5.41 (2.83, 8) & 22.8 (18.5, 27) & 5.2 (1, 11.2) & 12.9 (1, 31.6)\\
-\hspace{1em}Missing & 0 & 0 & 0 & 0 & 0\\
+\hspace{1em}{}Mean (SD) & {}23 (8.47) & {}5.41 (3.66) & {}22.8 (6) & {}5.79 (5.12) & {}14.3 (10.5)\\
+\hspace{1em}{}Median (range) & {}22.6 (14.7, 31.6) & {}5.41 (2.83, 8) & {}22.8 (18.5, 27) & {}5.2 (1, 11.2) & {}12.9 (1, 31.6)\\
+\hspace{1em}{}Missing & {}0 & {}0 & {}0 & {}0 & {}0\\
 \bottomrule
 \end{tabular}
 

@@ -24,12 +24,9 @@ data.frame(x = 1:5, y = 3:7) \%>\%
 ggplot(aes(x, y)) + geom_point() + isometric()
 }
 \seealso{
-ggplot_add.ggplot_isometric
-
-Other isometric: 
+Other metric: 
 \code{\link{ggplot_add.ggplot_isometric}()},
 \code{\link{ggplot_add.ggplot_symmetric}()},
 \code{\link{symmetric}()}
 }
-\concept{isometric}
-\keyword{internal}
+\concept{metric}

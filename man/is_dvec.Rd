@@ -19,3 +19,4 @@ Tests whether x inherits 'dvec'.
 is_dvec(1L)
 is_dvec(as_dvec(1L))
 }
+\keyword{internal}

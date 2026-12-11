@@ -39,21 +39,12 @@ x \%>\% resolve \%>\% str
 x \%>\% resolve \%>\% desolve \%>\% str
 }
 \seealso{
-Other resolve: 
+Other desolve: 
 \code{\link{desolve}()},
 \code{\link{desolve.data.frame}()},
 \code{\link{desolve.decorated}()},
 \code{\link{desolve.default}()},
-\code{\link{desolve.dvec}()},
-\code{\link{enscript.data.frame}()},
-\code{\link{enscript.default}()},
-\code{\link{resolve}()},
-\code{\link{resolve.classified}()},
-\code{\link{resolve.data.frame}()},
-\code{\link{resolve.decorated}()},
-\code{\link{resolve.default}()},
-\code{\link{resolve.dvec}()},
-\code{\link{resolve.factor}()}
+\code{\link{desolve.dvec}()}
 
 Other classified: 
 \code{\link{[.classified}()},
@@ -68,10 +59,10 @@ Other classified:
 \code{\link{classified.default}()},
 \code{\link{classified.dvec}()},
 \code{\link{classified.factor}()},
-\code{\link{codify.default}()},
 \code{\link{unclassified}()},
 \code{\link{unclassified.classified}()},
 \code{\link{unclassified.data.frame}()}
 }
 \concept{classified}
-\concept{resolve}
+\concept{desolve}
+\keyword{internal}

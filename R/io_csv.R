@@ -46,7 +46,6 @@ io_csv <- function(x, ...)UseMethod('io_csv')
 #' @keywords internal
 #' @importFrom csv as.csv
 #' @family io
-#' @family interface
 #' @return data.frame
 #' @examples
 #' example(io_csv)
@@ -109,7 +108,6 @@ io_csv.character <- function(
 #' @keywords internal
 #' @importFrom csv as.csv
 #' @family io
-#' @family interface
 #' @return invisible(file)
 #' @examples
 #' example(io_csv)

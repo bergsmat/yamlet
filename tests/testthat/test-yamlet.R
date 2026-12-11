@@ -500,11 +500,21 @@ test_that('micro symbol is_pareseable',{
 })
 
 test_that('is_parseable respects locally-defined units',{
-  library(units)
+  #library(units)
   expect_false(is_parseable('foo'))
-  install_unit('foo')
+  declare_unit('foo')
   expect_true(is_parseable('foo'))
-  remove_unit('foo')
+  units::remove_unit('foo')
+  expect_false(is_parseable('foo'))
+})
+
+test_that('declare_unit is idempotent',{
+  #library(units)
+  expect_false(is_parseable('foo'))
+  declare_unit('foo')
+  expect_true(is_parseable('foo'))
+  expect_true(declare_unit('foo'))
+  units::remove_unit('foo')
   expect_false(is_parseable('foo'))
 })
 

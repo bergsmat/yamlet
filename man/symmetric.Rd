@@ -23,12 +23,9 @@ ggplot(aes(x, y)) + geom_point() + symmetric()
 
 }
 \seealso{
-ggplot_add.ggplot_symmetric
-
-Other isometric: 
+Other metric: 
 \code{\link{ggplot_add.ggplot_isometric}()},
 \code{\link{ggplot_add.ggplot_symmetric}()},
 \code{\link{isometric}()}
 }
-\concept{isometric}
-\keyword{internal}
+\concept{metric}

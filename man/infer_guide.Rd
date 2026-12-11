@@ -31,7 +31,7 @@ where it replaces the key 'guide' with the return value.
 * If x otherwise has length greater than 1, result is the default value.
 
 * If x \code{\link{is_parseable}}, result is 'units'.
-  Use \code{\link[units]{install_unit}} to register a non-default unit.
+  Use \code{\link{declare_unit}} to register a non-default unit.
 
 * If x contains two or more percent signs, result is 'format'
   (i.e. a 'format' string for a date or time class).

@@ -16,12 +16,10 @@ Adds y axis symmetry to plot object.
 example(symmetric)
 }
 \seealso{
-symmetric
-
-Other isometric: 
+Other metric: 
 \code{\link{ggplot_add.ggplot_isometric}()},
 \code{\link{isometric}()},
 \code{\link{symmetric}()}
 }
-\concept{isometric}
+\concept{metric}
 \keyword{internal}

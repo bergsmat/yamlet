@@ -4,72 +4,78 @@
 \alias{redecorate}
 \title{Redecorate a List-like Object}
 \usage{
-redecorate(x, meta = NULL, ..., overwrite = TRUE)
+redecorate(x, ...)
 }
 \arguments{
 \item{x}{object}
 
-\item{meta}{file path for corresponding yamlet metadata, or a yamlet object}
-
 \item{...}{passed arguments}
-
-\item{overwrite}{passed to \code{\link{decorate}}}
-}
-\value{
-a list-like object, typically data.frame
 }
 \description{
 Redecorates a list-like object.
-Equivalent to \code{decorate( ..., overwrite = TRUE)}.
-If \code{meta} is not supplied, an attempt will be made
-to redecorate with existing decorations, if any.
+Like \code{\link{decorate}}, but \code{overwrite} defaults to TRUE.
+Generic, with method \code{\link{redecorate.default}}.
+If decorations not supplied, and attempt will be
+made to redecorate with existing decorations, if any.
+}
+\details{
+Caution:  \code{overwrite} \emph{defaults} to TRUE, but this
+value is not \code{enforced} at the code level. Thus it is 
+possible (though perhaps pointless) to override it.
 }
 \examples{
-library(dplyr)
+
+library(tibble)
 library(magrittr)
-library(csv)
-library(haven)
-file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
-x <- decorate(as.csv(file))
-x \%>\% select(Subject) \%>\% decorations
-x \%<>\% redecorate('Subject: Patient Identifier')
-x \%>\% select(Subject) \%>\% decorations
+library(ggplot2)
 
-# xpt may already have labels:
+# We create some sample data and decorate it.
 
-dm <- 'extdata/dm.xpt.gz' \%>\% 
-  system.file(package = 'yamlet') \%>\% 
-  gzfile \%>\% 
-  read_xpt
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
 
-dm \%>\% class  
-dm \%>\% decorations(AGE, SEX, RACE)
+x \%<>\% decorate('
 
-# but technically not decorated, and poor persistence:
-bind_rows(dm, dm) \%>\% decorations(AGE, SEX, RACE)
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Plasma Drug Concentration, ng/mL ]
 
-# self-redecorating helps:
-dm \%<>\% redecorate
-bind_rows(dm, dm) \%>\% decorations(AGE, SEX, RACE)
+')
+
+# Suppose we notice that "Plasma Drug Concentration" is
+# too long for the y-axis label in a plot.  
+# We shorten it on-the-fly:
+
+x \%>\%
+  redecorate('DV: Drug Concentration') \%>\%
+  filter(EVID == 0) \%>\%
+  resolve \%>\%
+  ggplot(aes(TIME, DV, color = SEX)) + 
+  geom_point() +
+  theme_bw()
+
+# Notice that the guide for DV is undisturbed.
+# If you need to start over, try undecorate() first.
+
+
 }
 \seealso{
-Other decorate: 
-\code{\link{as_decorated}()},
-\code{\link{as_decorated.default}()},
-\code{\link{decorate}()},
-\code{\link{decorate.character}()},
-\code{\link{decorate.data.frame}()},
-\code{\link{decorate.list}()},
-\code{\link{decorate_groups}()},
-\code{\link{decorate_groups.data.frame}()},
-\code{\link{decorations}()},
-\code{\link{decorations.data.frame}()},
-\code{\link{decorations_groups}()},
-\code{\link{decorations_groups.data.frame}()},
-\code{\link{group_by_decorations}()},
-\code{\link{group_by_decorations.data.frame}()},
-\code{\link{undecorate}()},
-\code{\link{undecorate.default}()}
+Other redecorate: 
+\code{\link{redecorate.default}()}
 }
-\concept{decorate}
-\keyword{internal}
+\concept{redecorate}

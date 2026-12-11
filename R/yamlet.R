@@ -978,8 +978,8 @@ print.yamlet <- function(x, ..., simplify = getOption('yamlet_print_simplify', T
 #' @param ... passed to \code{\link{as_yamlet}}
 #' @param default_keys character: default keys for the first n anonymous members of each element
 #' @export
-#' @family interface
-#' @seealso \code{\link{decorate.data.frame}}
+#' @keywords internal
+# @seealso \code{\link{decorate.data.frame}}
 #' @return yamlet: a named list with default keys applied
 #' @examples
 #' library(csv)
@@ -1014,8 +1014,8 @@ read_yamlet <- function(
 #' @param fileEncoding if \code{con} is character, passed to \code{\link{file}} as \code{encoding}
 #' @param block whether to write block scalars
 #' @export
-#' @family interface
-#' @seealso \code{\link{decorate.list}}
+#' @keywords internal
+# @seealso \code{\link{decorate.list}}
 #' @return invisible character representation of yamlet (storage syntax)
 #' @examples
 #' library(csv)

@@ -28,7 +28,6 @@ selected <- function(x, ...)UseMethod('selected')
 #' @importFrom dplyr select
 #' @return character: names in x
 #' @family modify
-#' @family interface
 #' @examples
 #' library(magrittr)
 #' list(a = 1, b = 1:10, c = letters) %>%

@@ -2,16 +2,55 @@
 #'
 #' Resolves implicit usage of default key 'guide' to explicit usage.
 #' Generic, with methods 
-#' \code{\link{resolve.decorated}} and 
-#' \code{\link{resolve.dvec}}.
+#' \code{\link{resolve.decorated}} and \code{\link{resolve.dvec}}.
 #' @param x object
 #' @param ... passed arguments
 #' @export
-#' @keywords internal
-#' @return see methods
+#' @return same as x
 #' @family resolve
 #' @examples
-#' example(resolve.decorated)
+#' library(tibble)
+#' library(magrittr)
+#' 
+#' # We create some sample data, and decorate it.
+#' 
+#' x <- tribble(
+#'   ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+#'   '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+#'   '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+#'   '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+#'   '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+#'   '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+#'   '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+#'   '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+#'   '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+#' )
+#' 
+#' x %<>% decorate('
+#' 
+#' SUBJID: Subject Identifier
+#' STUDY:  Study Identifier
+#' AGE:    [ Age, year ]
+#' SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+#' WT:     [ Baseline Body Weight, kg ]
+#' TIME:   [ Time Since First Dose, h ]
+#' EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+#' AMT:    [ Dose Amount, mg ]
+#' DV:     [ Drug Concentration, ng/mL ]
+#' 
+#' ')
+#' 
+#' # unresolved data displays conventionally:
+#' x
+#' 
+#' # resolved data determines converts categoricals to factors ...
+#' x %>% resolve
+#' 
+#' # and makes titles for continuous variables.
+#' x %>% resolve %>% decorations(AGE, WT, TIME, AMT)
+#' 
+
+
 resolve <- function(x, ...)UseMethod('resolve')
 
 #' Resolve Default
@@ -37,9 +76,9 @@ resolve.default <- function(x, ...)x
 #' @param ... passed to \code{\link{explicit_guide}}, \code{\link{classified}}, and \code{\link{make_title}}
 #' @param scripted logical; invokes \code{\link{enscript.decorated}} if TRUE
 #' @export
+#' @keywords internal
 #' @return decorated
 #' @family resolve
-#' @family interface
 #' @examples
 #' # generate some decorated data
 #' library(magrittr)

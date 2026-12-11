@@ -1,15 +1,63 @@
-#' Classify Something
+#' Create Classified Objects
 #'
-#' Classifies something.
-#' Generic, with method \code{\link{classified.default}}
+#' Creates a "classified" object.  
+#' Generic, with method \code{\link{classified.default}}.
+#' The default method creates a factor with a "codelist"
+#' attribute that supports reversion to original values.
+#' 
 #' @param x object of dispatch
 #' @param ... passed arguments
 #' @export
-#' @return see methods
-#' @keywords internal
+#' @return typically "classified factor"
 #' @family classified
 #' @examples
-#' example(classified.default)
+#' 
+#' library(tibble)
+#' library(magrittr)
+#' 
+#' # We create some sample data, and decorate it.
+#' 
+#' x <- tribble(
+#'   ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+#'   '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+#'   '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+#'   '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+#'   '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+#'   '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+#'   '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+#'   '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+#'   '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+#' )
+#' 
+#' x %<>% decorate('
+#' 
+#' SUBJID: Subject Identifier
+#' STUDY:  Study Identifier
+#' AGE:    [ Age, year ]
+#' SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+#' WT:     [ Baseline Body Weight, kg ]
+#' TIME:   [ Time Since First Dose, h ]
+#' EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+#' AMT:    [ Dose Amount, mg ]
+#' DV:     [ Drug Concentration, ng/mL ]
+#' 
+#' ')
+#'
+#' # The decorations indicate that SEX is factor-like.
+#' # At the moment, it is numeric (effectively integer).
+#' # On resolve(), it becomes classified.
+#' 
+#' x %$% SEX %>% str
+#' x %>% resolve %$% SEX %>% str
+#' x %>% resolve %$% SEX %>% class
+#' 
+#' # Assuming one-to-one levels and labels, a classified factor
+#' # can be reverted to original form.
+#' 
+#' x %>% resolve(SEX)
+#' x %>% resolve(SEX) %>% desolve(SEX)
+#'
+
 classified <- function(x, ...)UseMethod('classified')
 
 #' Create Classified from Factor
@@ -18,6 +66,7 @@ classified <- function(x, ...)UseMethod('classified')
 #' but supplies existing levels by default.
 #' 
 #' @export
+#' @keywords internal
 #' @return 'classified' 'factor'
 #' @param x see \code{\link{factor}}
 #' @param levels passed to \code{\link{classified.default}}; defaults to \code{levels(x)}
@@ -93,6 +142,7 @@ classified.factor <- function(
 #' length of levels).
 #'
 #' @export
+#' @keywords internal
 #' @return 'classified' 'factor'
 #' @param x see \code{\link{factor}}
 #' @param levels see \code{\link{factor}}
@@ -515,7 +565,6 @@ classified.default <- function(
 #' @keywords internal
 #' @return data.frame
 #' @family classified
-#' @family interface
 #' @examples
 #' library(magrittr)
 #' file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
@@ -610,7 +659,6 @@ classified.dvec <- function(
 #' @family classified
 #' @return integer (possibly of class dvec)
 #' @keywords internal
-#' @seealso codify.default
 #' @examples
 #' library(magrittr)
 #' 
@@ -684,23 +732,54 @@ as.integer.classified <- function(
   r
 }
 
-#' Convert to Codes
+#' Convert Levels to Integer Codes
 #'
-#' Converts to Codes.
-#' Generic, with method \code{\link{codify.default}}
+#' Converts levels to integer codes.
+#' Generic, with method \code{\link{codify.default}}.
+#' Character, factor, and classified variables
+#' are replaced with integers (optionally with an offset)
+#' while documenting decodes in a codelist.
+#' codify() supplies codes for decodes; 
+#' see also \code{\link{mimic}}, which supplies
+#' decodes for codes.
+#' 
 #' @param x object
 #' @param ... passed arguments
 #' @export
-#' @keywords internal
-#' @return see methods
+#' @return typically integer
 #' @family codify
 #' @examples
-#' example(codify.default)
+#' 
+#' library(tibble)
+#' library(magrittr)
+#' 
+#' # We create some sample data.
+#' 
+#' x <- tribble(
+#'   ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+#'   '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+#'   '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+#'   '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+#'   '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+#'   '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+#'   '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+#'   '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+#'   '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+#' )
+#' 
+#' # We create a simple integer representation for SUBJID, 
+#' # offset by 1000.
+#' 
+#' x$SUBJID %<>% codify(1000)
+#' x
+#' x %>% decorations(SUBJID)
+#' 
+#'
 codify <- function(x, ...)UseMethod('codify')
 
-#' Convert to Codes by Default
+#' Convert to Codes
 #'
-#' Reduces x integer codes with appropriate decorations.
+#' Reduces x to integer codes with appropriate decorations.
 #' Result is like \code{as.integer(as.numeric(x)) + offset}
 #' but has a guide attribute: a list of integers 
 #' whose names are the original levels of x.
@@ -713,8 +792,8 @@ codify <- function(x, ...)UseMethod('codify')
 #  on list-like objects, and desolve only uses unnamed dots args to select columns.
 #' @param persistence whether to return 'dvec' (is.integer(): TRUE) or just integer.
 #' @export
-#' @family classified
-#' @seealso as.integer.classified mimic
+#' @keywords internal
+#' @family codify
 #' @return integer (possibly of class dvec)
 #' @examples
 #' library(magrittr)
@@ -776,6 +855,7 @@ codify.default <- function(
 #' levels (not shown). To drop unused levels, use classified(classified(x), drop = TRUE).
 #'
 #' @export
+#' @keywords internal
 #' @return 'classified' 'factor'
 #' @param x classified
 #' @param levels passed to \code{\link{factor}}; defaults to \code{levels(x)}

@@ -34,45 +34,12 @@ x \%>\% resolve \%>\% decorations(Age, glyco, Race)
 x \%>\% resolve(glyco, Race) \%>\% desolve \%>\% decorations(Age, glyco, Race)
 }
 \seealso{
-Other resolve: 
+Other desolve: 
 \code{\link{desolve}()},
 \code{\link{desolve.classified}()},
 \code{\link{desolve.data.frame}()},
 \code{\link{desolve.default}()},
-\code{\link{desolve.dvec}()},
-\code{\link{enscript.data.frame}()},
-\code{\link{enscript.default}()},
-\code{\link{resolve}()},
-\code{\link{resolve.classified}()},
-\code{\link{resolve.data.frame}()},
-\code{\link{resolve.decorated}()},
-\code{\link{resolve.default}()},
-\code{\link{resolve.dvec}()},
-\code{\link{resolve.factor}()}
-
-Other interface: 
-\code{\link{canonical.decorated}()},
-\code{\link{classified.data.frame}()},
-\code{\link{decorate.character}()},
-\code{\link{decorate.data.frame}()},
-\code{\link{enscript.decorated}()},
-\code{\link{ggplot.decorated}()},
-\code{\link{io_csv.character}()},
-\code{\link{io_csv.data.frame}()},
-\code{\link{io_res.character}()},
-\code{\link{io_res.decorated}()},
-\code{\link{io_table.character}()},
-\code{\link{io_table.data.frame}()},
-\code{\link{io_yamlet.character}()},
-\code{\link{io_yamlet.data.frame}()},
-\code{\link{is_parseable.default}()},
-\code{\link{mimic.default}()},
-\code{\link{modify.default}()},
-\code{\link{promote.list}()},
-\code{\link{read_yamlet}()},
-\code{\link{resolve.decorated}()},
-\code{\link{selected.default}()},
-\code{\link{write_yamlet}()}
+\code{\link{desolve.dvec}()}
 }
-\concept{interface}
-\concept{resolve}
+\concept{desolve}
+\keyword{internal}

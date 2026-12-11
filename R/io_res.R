@@ -29,7 +29,6 @@ io_res <- function(x, ...)UseMethod('io_res')
 #' @export
 #' @keywords internal
 #' @family io
-#' @family interface
 #' @return decorated
 #' @examples
 #' library(magrittr)
@@ -62,7 +61,6 @@ io_res.character <- function(
 #' @export
 #' @keywords internal
 #' @family io
-#' @family interface
 #' @return decorated (invisible)
 #' @examples
 #' library(magrittr)

@@ -32,14 +32,14 @@ x %>%
 
 ## ----, fig.width = 4.33, fig.height = 2.82------------------------------------
 x %>% 
-  enscript %>% 
+  resolve(scripted = TRUE) %>% 
   ggplot(aes(time, work, color = group, shape = set)) + 
   facet_grid(~ group) +
   geom_point()
 
 ## -----------------------------------------------------------------------------
 x %>% 
-  enscript %>% 
+  resolve(scripted = TRUE) %>% 
   group_by(group, set) %>%
   tablet %>%
   as_kable

@@ -6,6 +6,7 @@
 #'@param x object
 #'@param ... passed arguments
 #'@export
+#'@keywords internal
 #'@return See methods.
 #'@family io
 #'@examples
@@ -45,7 +46,6 @@ io_table <- function(x, ...)UseMethod('io_table')
 #' @export
 #' @keywords internal
 #' @family io
-#' @family interface
 #' @return data.frame
 #' @examples
 #' example(io_table)
@@ -94,7 +94,6 @@ io_table.character <- function(
 #' @export
 #' @keywords internal
 #' @family io
-#' @family interface
 #' @return invisible(file)
 #' @examples
 #' example(io_table)

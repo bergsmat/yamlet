@@ -111,8 +111,6 @@ promote.default <- function(x, ...)x
 #' @importFrom rlang f_rhs eval_tidy quo_set_env quos
 #' @return same class as x
 #' @family promote
-#' @family interface
-#' @seealso filter.decorated [.decorated
 #' @examples
 #' library(magrittr)
 #' file <- system.file(package = 'yamlet', 'extdata','phenobarb.csv')

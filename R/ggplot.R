@@ -38,8 +38,6 @@ globalVariables(c('x','y'))
 #' @export
 #' @importFrom ggplot2 ggplot
 #' @family decorated_ggplot
-#' @family interface
-#' @seealso decorate resolve ggready
 #' @examples
 #' file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
 #' library(ggplot2)
@@ -210,6 +208,8 @@ ggplot.decorated <- function(data, ...){
 #' Detects the existence of qqplot's updated label strategy after v. 3.5.1,
 #' e.g. ggplot2_3.5.1.9000. For internal use to accommodate breaking changes.
 #' 
+#' @keywords internal
+#' 
 # this ultimately failed due to altered release strategy
 # gg_new <- function()"get_labs" %in% getNamespaceExports("ggplot2")
 # this is more empirical.
@@ -231,6 +231,7 @@ gg_new <- function(){
 #' See https://github.com/tidyverse/ggplot2/pull/6078.
 #' 
 #' @param plot the ggplot
+#' @keywords internal
 #' 
 get_labs <- function(plot) {
   theLabels <- plot$labels # old style default
