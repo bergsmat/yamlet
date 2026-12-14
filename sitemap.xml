@@ -4,7 +4,7 @@
 <url><loc>https://bergsmat.github.io/yamlet/articles/index.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/articles/scripted-html.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/articles/scripted-pdf.html</loc></url>
-<url><loc>https://bergsmat.github.io/yamlet/articles/yamlet-introduction.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/articles/yamlet.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/authors.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/index.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/alias.data.frame.html</loc></url>
@@ -73,6 +73,8 @@
 <url><loc>https://bergsmat.github.io/yamlet/reference/data_context.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/dd_cast.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/dd_ptype2.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/declare_unit.default.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/declare_unit.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/decorate.character.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/decorate.data.frame.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/decorate.html</loc></url>
@@ -185,6 +187,7 @@
 <url><loc>https://bergsmat.github.io/yamlet/reference/read_yamlet.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/reconcile.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/reconcile.list.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/redecorate.default.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/redecorate.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/reexports.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/rescale.dvec.html</loc></url>

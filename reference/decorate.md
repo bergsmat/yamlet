@@ -1,7 +1,7 @@
 # Decorate a List-like Object
 
-Decorates a list-like object. Generic. See
-[`decorate.character`](https://bergsmat.github.io/yamlet/reference/decorate.character.md).
+Decorates a list-like object. Generic, with method
+[`decorate.data.frame`](https://bergsmat.github.io/yamlet/reference/decorate.data.frame.md).
 
 ## Usage
 
@@ -31,40 +31,45 @@ Other decorate:
 [`decorate.character()`](https://bergsmat.github.io/yamlet/reference/decorate.character.md),
 [`decorate.data.frame()`](https://bergsmat.github.io/yamlet/reference/decorate.data.frame.md),
 [`decorate.list()`](https://bergsmat.github.io/yamlet/reference/decorate.list.md),
-[`decorate_groups()`](https://bergsmat.github.io/yamlet/reference/decorate_groups.md),
-[`decorate_groups.data.frame()`](https://bergsmat.github.io/yamlet/reference/decorate_groups.data.frame.md),
 [`decorations()`](https://bergsmat.github.io/yamlet/reference/decorations.md),
 [`decorations.data.frame()`](https://bergsmat.github.io/yamlet/reference/decorations.data.frame.md),
-[`decorations_groups()`](https://bergsmat.github.io/yamlet/reference/decorations_groups.md),
-[`decorations_groups.data.frame()`](https://bergsmat.github.io/yamlet/reference/decorations_groups.data.frame.md),
-[`group_by_decorations()`](https://bergsmat.github.io/yamlet/reference/group_by_decorations.md),
-[`group_by_decorations.data.frame()`](https://bergsmat.github.io/yamlet/reference/group_by_decorations.data.frame.md),
-[`redecorate()`](https://bergsmat.github.io/yamlet/reference/redecorate.md),
 [`undecorate()`](https://bergsmat.github.io/yamlet/reference/undecorate.md),
 [`undecorate.default()`](https://bergsmat.github.io/yamlet/reference/undecorate.default.md)
 
 ## Examples
 
 ``` r
-library(csv)
-file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
-x <- decorate(as.csv(file))
-identical(decorate(as.csv(file)), decorate(file))
-#> [1] FALSE
-decorations(x)
-#> - Subject: 
-#> - time: 
-#> - conc: 
-#> - dose: 
-#> - interval: 
-#> - Age: 
-#> - Height: 
-#> - Weight: 
-#> - Race: 
-#> - Smoke: 
-#> - Ethanol: 
-#> - Heart: 
-#> - Creatinine: 
-#> - glyco: 
+library(tibble)
+library(magrittr)
 
+# We create some sample data.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+# We supply decorations in yamlet syntax.  See ?yamlet.
+# Alternatively, supply path to a file containing the decorations.
+
+x %<>% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
 ```

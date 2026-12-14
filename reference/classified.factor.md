@@ -77,7 +77,6 @@ Other classified:
 [`classified.data.frame()`](https://bergsmat.github.io/yamlet/reference/classified.data.frame.md),
 [`classified.default()`](https://bergsmat.github.io/yamlet/reference/classified.default.md),
 [`classified.dvec()`](https://bergsmat.github.io/yamlet/reference/classified.dvec.md),
-[`codify.default()`](https://bergsmat.github.io/yamlet/reference/codify.default.md),
 [`desolve.classified()`](https://bergsmat.github.io/yamlet/reference/desolve.classified.md),
 [`unclassified()`](https://bergsmat.github.io/yamlet/reference/unclassified.md),
 [`unclassified.classified()`](https://bergsmat.github.io/yamlet/reference/unclassified.classified.md),

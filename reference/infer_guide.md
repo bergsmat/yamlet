@@ -46,7 +46,7 @@ value.
 \* If x
 [`is_parseable`](https://bergsmat.github.io/yamlet/reference/is_parseable.md),
 result is 'units'. Use
-[`install_unit`](https://r-quantities.github.io/units/reference/install_unit.html)
+[`declare_unit`](https://bergsmat.github.io/yamlet/reference/declare_unit.md)
 to register a non-default unit.
 
 \* If x contains two or more percent signs, result is 'format' (i.e. a

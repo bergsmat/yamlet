@@ -29,6 +29,9 @@ vec_ptype2(x, y, ...)
 library(vctrs)
 #> 
 #> Attaching package: ‘vctrs’
+#> The following object is masked from ‘package:tibble’:
+#> 
+#>     data_frame
 #> The following object is masked from ‘package:dplyr’:
 #> 
 #>     data_frame

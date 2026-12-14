@@ -24,17 +24,6 @@ as_dvec(x, ...)
 ``` r
 library(magrittr)
 library(dplyr)
-#> 
-#> Attaching package: ‘dplyr’
-#> The following object is masked from ‘package:kableExtra’:
-#> 
-#>     group_rows
-#> The following objects are masked from ‘package:stats’:
-#> 
-#>     filter, lag
-#> The following objects are masked from ‘package:base’:
-#> 
-#>     intersect, setdiff, setequal, union
 a <- data.frame(id = 1:4, wt = c(70, 80, 70, 80), sex = c(0,1,0,1))
 a %<>% decorate('wt: [ body weight, kg ]')
 a %<>% decorate('sex: [ sex, [ female: 0, male: 1]]')

@@ -24,19 +24,11 @@ resolve(x, ...)
 
 ## Value
 
-see methods
+same as x
 
 ## See also
 
 Other resolve:
-[`desolve()`](https://bergsmat.github.io/yamlet/reference/desolve.md),
-[`desolve.classified()`](https://bergsmat.github.io/yamlet/reference/desolve.classified.md),
-[`desolve.data.frame()`](https://bergsmat.github.io/yamlet/reference/desolve.data.frame.md),
-[`desolve.decorated()`](https://bergsmat.github.io/yamlet/reference/desolve.decorated.md),
-[`desolve.default()`](https://bergsmat.github.io/yamlet/reference/desolve.default.md),
-[`desolve.dvec()`](https://bergsmat.github.io/yamlet/reference/desolve.dvec.md),
-[`enscript.data.frame()`](https://bergsmat.github.io/yamlet/reference/enscript.data.frame.md),
-[`enscript.default()`](https://bergsmat.github.io/yamlet/reference/enscript.default.md),
 [`resolve.classified()`](https://bergsmat.github.io/yamlet/reference/resolve.classified.md),
 [`resolve.data.frame()`](https://bergsmat.github.io/yamlet/reference/resolve.data.frame.md),
 [`resolve.decorated()`](https://bergsmat.github.io/yamlet/reference/resolve.decorated.md),
@@ -47,41 +39,81 @@ Other resolve:
 ## Examples
 
 ``` r
-example(resolve.decorated)
-#> 
-#> rslv.d> # generate some decorated data
-#> rslv.d> library(magrittr)
-#> 
-#> rslv.d> file <- system.file(package = 'yamlet', 'extdata','quinidine.csv')
-#> 
-#> rslv.d> x <- decorate(file)
-#> 
-#> rslv.d> x %>% decorations(Age, glyco)
-#> - Age
-#>  - label: baseline subject age
-#>  - guide: year
-#> - glyco
-#>  - label: alpha-1 acid glycoprotein concentration
-#>  - guide: mg/dL
-#> 
-#> rslv.d> # resolve everything, and show selected decorations
-#> rslv.d> x %>% resolve %>% decorations(Age, glyco)
-#> - Age
-#>  - label: baseline subject age
+library(tibble)
+library(magrittr)
+
+# We create some sample data, and decorate it.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+x %<>% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+# unresolved data displays conventionally:
+x
+#> # A tibble: 8 × 9
+#>   SUBJID STUDY  AGE    SEX    WT     TIME   EVID   AMT    DV    
+#>   <dvec> <dvec> <dvec> <dvec> <dvec> <dvec> <dvec> <dvec> <dvec>
+#> 1 101-01 101    45     0      70     0      1      20     NA    
+#> 2 101-01 101    45     0      70     1      0      NA      1    
+#> 3 101-02 101    50     1      75     0      1      20     NA    
+#> 4 101-02 101    50     1      75     2      0      NA     10    
+#> 5 201-01 201    55     1      80     0      1      20     NA    
+#> 6 201-01 201    55     1      80     4      0      NA      5    
+#> 7 201-02 201    35     0      65     0      1      20     NA    
+#> 8 201-02 201    35     0      65     8      0      NA      3    
+
+# resolved data determines converts categoricals to factors ...
+x %>% resolve
+#> # A tibble: 8 × 9
+#>   SUBJID STUDY  AGE    SEX     WT     TIME   EVID        AMT    DV    
+#>   <dvec> <dvec> <dvec> <clfac> <dvec> <dvec> <clfac>     <dvec> <dvec>
+#> 1 101-01 101    45     Female  70     0      Dose        20     NA    
+#> 2 101-01 101    45     Female  70     1      Observation NA      1    
+#> 3 101-02 101    50     Male    75     0      Dose        20     NA    
+#> 4 101-02 101    50     Male    75     2      Observation NA     10    
+#> 5 201-01 201    55     Male    80     0      Dose        20     NA    
+#> 6 201-01 201    55     Male    80     4      Observation NA      5    
+#> 7 201-02 201    35     Female  65     0      Dose        20     NA    
+#> 8 201-02 201    35     Female  65     8      Observation NA      3    
+
+# and makes titles for continuous variables.
+x %>% resolve %>% decorations(AGE, WT, TIME, AMT)
+#> - AGE
+#>  - label: Age
 #>  - units: year
-#>  - title: baseline subject age (year)
-#> - glyco
-#>  - label: alpha-1 acid glycoprotein concentration
-#>  - units: mg/dL
-#>  - title: alpha-1 acid glycoprotein concentration (mg/dL)
-#> 
-#> rslv.d> # resolve selectively, and show selected decorations
-#> rslv.d> x %>% resolve(glyco) %>% decorations(Age, glyco)
-#> - Age
-#>  - label: baseline subject age
-#>  - guide: year
-#> - glyco
-#>  - label: alpha-1 acid glycoprotein concentration
-#>  - units: mg/dL
-#>  - title: alpha-1 acid glycoprotein concentration (mg/dL)
+#>  - title: Age (year)
+#> - WT
+#>  - label: Baseline Body Weight
+#>  - units: kg
+#>  - title: Baseline Body Weight (kg)
+#> - TIME
+#>  - label: Time Since First Dose
+#>  - units: h
+#>  - title: Time Since First Dose (h)
+#> - AMT
+#>  - label: Dose Amount
+#>  - units: mg
+#>  - title: Dose Amount (mg)
 ```

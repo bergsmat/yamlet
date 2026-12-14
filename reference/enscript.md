@@ -26,12 +26,10 @@ see methods
 
 ## See also
 
-modify.default
-
-as_spork
-
 Other enscript:
-[`enscript.decorated()`](https://bergsmat.github.io/yamlet/reference/enscript.decorated.md)
+[`enscript.data.frame()`](https://bergsmat.github.io/yamlet/reference/enscript.data.frame.md),
+[`enscript.decorated()`](https://bergsmat.github.io/yamlet/reference/enscript.decorated.md),
+[`enscript.default()`](https://bergsmat.github.io/yamlet/reference/enscript.default.md)
 
 ## Examples
 

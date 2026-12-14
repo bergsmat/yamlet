@@ -117,11 +117,11 @@ sessionInfo()
 
     ## R version 4.6.2 (2026-10-29)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -136,27 +136,27 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] metaplot_0.8.4 dplyr_1.2.1    yamlet_1.5.1   ggplot2_4.0.3  magrittr_2.0.5
+    ## [1] metaplot_0.8.4 dplyr_1.2.1    yamlet_1.5.3   ggplot2_4.0.5  magrittr_2.0.5
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] tidyr_1.3.2         sass_0.4.10         generics_0.1.4     
+    ##  [1] tidyr_1.3.2         sass_0.5.0          generics_0.1.4     
     ##  [4] xml2_1.6.0          lattice_0.23-1      stringi_1.8.9      
     ##  [7] digest_0.6.39       evaluate_1.0.5      grid_4.6.2         
     ## [10] RColorBrewer_1.1-3  fastmap_1.2.0       jsonlite_2.0.0     
     ## [13] latexpdf_0.1.8      gridExtra_2.3.1     purrr_1.2.2        
-    ## [16] viridisLite_0.4.3   scales_1.4.0        textshaping_1.0.5  
+    ## [16] viridisLite_0.4.3   scales_1.4.0        textshaping_1.1.0  
     ## [19] jquerylib_0.1.4     csv_0.6.2           cli_3.6.6          
     ## [22] rlang_1.3.0         units_1.0-1         withr_3.0.3        
     ## [25] cachem_1.1.0        yaml_2.3.12         otel_0.3.0         
-    ## [28] tools_4.6.2         kableExtra_1.4.1    vctrs_0.7.3        
+    ## [28] tools_4.6.2         kableExtra_1.4.1    vctrs_0.7.4        
     ## [31] R6_2.6.1            png_0.1-9           spork_0.3.5        
     ## [34] lifecycle_1.0.5     stringr_1.6.0       fs_2.1.0           
-    ## [37] htmlwidgets_1.6.4   ragg_1.5.2          pkgconfig_2.0.3    
+    ## [37] htmlwidgets_1.6.4   ragg_1.6.0          pkgconfig_2.0.3    
     ## [40] desc_1.4.3          pkgdown_2.2.1       pillar_1.11.1      
     ## [43] bslib_0.12.0        gtable_0.3.6        Rcpp_1.1.2         
-    ## [46] glue_1.8.1          data.table_1.18.6.1 systemfonts_1.3.2  
-    ## [49] xfun_0.62           tibble_3.3.1        tidyselect_1.2.1   
+    ## [46] glue_1.8.1          data.table_1.18.6.1 systemfonts_1.3.6  
+    ## [49] xfun_0.63           tibble_3.3.1        tidyselect_1.2.1   
     ## [52] rstudioapi_0.19.0   knitr_1.52          xtable_1.8-8       
     ## [55] farver_2.1.2        htmltools_0.5.9     labeling_0.4.3     
-    ## [58] rmarkdown_2.32      svglite_2.2.2       compiler_4.6.2     
-    ## [61] S7_0.2.2            encode_0.3.7
+    ## [58] rmarkdown_2.32      svglite_2.3.0       compiler_4.6.2     
+    ## [61] S7_1.0.1            encode_0.3.7

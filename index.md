@@ -1,6 +1,9 @@
-A YAML-based mechanism for working with table metadata. Supports compact
-syntax for creating, modifying, viewing, exporting, importing,
-displaying, and plotting metadata coded as column attributes. The
-'yamlet' dialect is valid 'YAML' with defaults and conventions chosen to
-improve readability. See ?yamlet, ?decorate, ?modify, ?io_csv, and
-?ggplot.decorated.
+**yamlet** is an R package that implements an integrative mechanism for
+documenting variable attributes such as labels, units, and decodes
+(i.e., factor level descriptors). An abbreviated coding convention
+simplifies capture of the attributes, which then “follow” the data
+throughout the workflow. The user can show/hide the attributes
+arbitrarily, reducing the work required to properly document figures,
+tables, and datasets. For more detail, see the link below.
+
+[Documentation and examples](https://bergsmat.github.io/yamlet/)

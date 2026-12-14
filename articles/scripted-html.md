@@ -72,9 +72,7 @@ x %>%
 By default, we get verbatim labels and units as substitutes for column
 names.
 
-Next, we use
-[`enscript()`](https://bergsmat.github.io/yamlet/reference/enscript.md)
-instead of
+Next, we use `resolve(..., scripted = TRUE)` instead of
 [`resolve()`](https://bergsmat.github.io/yamlet/reference/resolve.md) to
 indicate that the labels should be understood as potentially having
 subscripts and superscripts. For this to work well, units should be
@@ -84,7 +82,7 @@ other encodings).
 ``` r
 
 x %>% 
-  enscript %>% 
+  resolve(scripted = TRUE) %>% 
   ggplot(aes(time, work, color = group, shape = set)) + 
   facet_grid(~ group) +
   geom_point()
@@ -92,9 +90,8 @@ x %>%
 
 ![](scripted-html_files/figure-html/unnamed-chunk-5-1.png)
 
-In the background,
-[`enscript()`](https://bergsmat.github.io/yamlet/reference/enscript.md)
-is writing **expression** and **plotmath** attributes (consumed by
+In the background, `resolve(..., scripted = TRUE)` is writing
+**expression** and **plotmath** attributes (consumed by
 [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) ) and
 **title** attributes (consumed by
 [`tablet()`](https://rdrr.io/pkg/tablet/man/tablet.html) ). We
@@ -103,7 +100,7 @@ illustrate the latter.
 ``` r
 
 x %>% 
-  enscript %>% 
+  resolve(scripted = TRUE) %>% 
   group_by(group, set) %>%
   tablet %>%
   as_kable

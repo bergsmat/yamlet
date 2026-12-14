@@ -1,7 +1,11 @@
-# Try To Look Like Something Else
+# Mimic Another Variable
 
-Tries to make an object look like something else. Generic, with method
-[`mimic.default`](https://bergsmat.github.io/yamlet/reference/mimic.default.md)
+Mimic another variable by adopting its values as labels. Generic, with
+method
+[`mimic.default`](https://bergsmat.github.io/yamlet/reference/mimic.default.md).
+`mimic` generates "decodes", whereas
+[`codify`](https://bergsmat.github.io/yamlet/reference/codify.md)
+creates "codes".
 
 ## Usage
 
@@ -32,100 +36,59 @@ Other mimic:
 ## Examples
 
 ``` r
-example(mimic.default)
-#> 
-#> mmc.df> library(magrittr)
-#> 
-#> mmc.df> library(dplyr)
-#> 
-#> mmc.df> let <- letters[1:5]
-#> 
-#> mmc.df> LET <- LETTERS[1:5]
-#> 
-#> mmc.df> int <- 0L:4L
-#> 
-#> mmc.df> num <- as.numeric(int)
-#> 
-#> mmc.df> fac <- factor(let)
-#> 
-#> mmc.df> css <- classified(let)
-#> 
-#> mmc.df> # any of these can mimic any other
-#> mmc.df> str(mimic(LET, let))
-#>  chr [1:5] "A" "B" "C" "D" "E"
-#>  - attr(*, "guide")=List of 5
-#>   ..$ a: chr "A"
-#>   ..$ b: chr "B"
-#>   ..$ c: chr "C"
-#>   ..$ d: chr "D"
-#>   ..$ e: chr "E"
-#> 
-#> mmc.df> str(mimic(num, let))
-#>  num [1:5] 0 1 2 3 4
-#>  - attr(*, "guide")=List of 5
-#>   ..$ a: num 0
-#>   ..$ b: num 1
-#>   ..$ c: num 2
-#>   ..$ d: num 3
-#>   ..$ e: num 4
-#> 
-#> mmc.df> str(mimic(let, num))
-#>  chr [1:5] "a" "b" "c" "d" "e"
-#>  - attr(*, "guide")=List of 5
-#>   ..$ 0: chr "a"
-#>   ..$ 1: chr "b"
-#>   ..$ 2: chr "c"
-#>   ..$ 3: chr "d"
-#>   ..$ 4: chr "e"
-#> 
-#> mmc.df> # factors get a guide and classifieds get a named codelist
-#> mmc.df> str(mimic(fac, int))
-#>  Factor w/ 5 levels "a","b","c","d",..: 1 2 3 4 5
-#>  - attr(*, "guide")=List of 5
-#>   ..$ 0: chr "a"
-#>   ..$ 1: chr "b"
-#>   ..$ 2: chr "c"
-#>   ..$ 3: chr "d"
-#>   ..$ 4: chr "e"
-#> 
-#> mmc.df> str(mimic(css, int))
-#>  Factor w/ 5 levels "a","b","c","d",..: 1 2 3 4 5
-#>  - attr(*, "codelist")=List of 5
-#>   ..$ 0: chr "a"
-#>   ..$ 1: chr "b"
-#>   ..$ 2: chr "c"
-#>   ..$ 3: chr "d"
-#>   ..$ 4: chr "e"
-#> 
-#> mmc.df> # int can 'pick up' the factor levels as guide names
-#> mmc.df> str(mimic(int, css))
-#>  int [1:5] 0 1 2 3 4
-#>  - attr(*, "guide")=List of 5
-#>   ..$ a: int 0
-#>   ..$ b: int 1
-#>   ..$ c: int 2
-#>   ..$ d: int 3
-#>   ..$ e: int 4
-#> 
-#> mmc.df> # if two variables mean essentially the same thing,
-#> mmc.df> # mimic lets you save space
-#> mmc.df> x <- data.frame(id = 1:2, ID = c('A','B'))
-#> 
-#> mmc.df> x
-#>   id ID
-#> 1  1  A
-#> 2  2  B
-#> 
-#> mmc.df> x %<>% mutate(id = mimic(id, ID)) %>% select(-ID)
-#> 
-#> mmc.df> x
-#>   id
-#> 1  1
-#> 2  2
-#> 
-#> mmc.df> # ID still available, in principle:
-#> mmc.df> x %>% as_decorated %>% resolve
-#>   id
-#> 1  A
-#> 2  B
+library(tibble)
+library(magrittr)
+library(dplyr)
+library(wrangle)
+
+# We create some sample data, and decorate it.
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~STUDYC,   ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    'ABC-101', 45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    'ABC-101', 45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    'ABC-101', 50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    'ABC-101', 50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    'ABC-201', 55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    'ABC-201', 55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    'ABC-201', 35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    'ABC-201', 35,   0,    65,  8,     0,     NA,    3
+)
+
+x %<>% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+STUDYC: Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+# Notice that STUDY is integer levels,
+# and STUDYC is suitable as labels for those levels.
+# We make STUDY mimic STUDYC.
+
+x %<>% mutate(STUDY = STUDY %>% mimic(STUDYC))
+x %>% decorations(STUDY)
+#> - STUDY
+#>  - label: Study Identifier
+#>  - guide
+#>   - ABC-101: 101
+#>   - ABC-201: 201
+
+# Now STUDYC is unnecessary because it can be reconstituted at will.
+x %<>% select(-STUDYC)
+x %>% itemize(STUDY, resolve(STUDY))
+#> # A tibble: 2 × 2
+#> # Groups:   STUDY, resolve(STUDY) [2]
+#>   STUDY  `resolve(STUDY)`
+#>   <dvec> <clfac>         
+#> 1 101    ABC-101         
+#> 2 201    ABC-201         
 ```

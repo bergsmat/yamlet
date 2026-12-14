@@ -9,13 +9,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/bergsmat/yamlet/blob/master/DESCRIPTION)
 
-Bergsma T (2026). *yamlet: Versatile Curation of Table Metadata*. R
-package version 1.5.1, <https://bergsmat.github.io/yamlet/>.
+Bergsma T (2026). *yamlet: Integrated Variable Metadata*. R package
+version 1.5.3, <https://bergsmat.github.io/yamlet/>.
 
     @Manual{,
-      title = {yamlet: Versatile Curation of Table Metadata},
+      title = {yamlet: Integrated Variable Metadata},
       author = {Tim Bergsma},
       year = {2026},
-      note = {R package version 1.5.1},
+      note = {R package version 1.5.3},
       url = {https://bergsmat.github.io/yamlet/},
     }

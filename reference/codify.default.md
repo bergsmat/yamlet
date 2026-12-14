@@ -1,6 +1,6 @@
-# Convert to Codes by Default
+# Convert to Codes
 
-Reduces x integer codes with appropriate decorations. Result is like
+Reduces x to integer codes with appropriate decorations. Result is like
 `as.integer(as.numeric(x)) + offset` but has a guide attribute: a list
 of integers whose names are the original levels of x. A wrapper for
 `as.integer(classified(x)`.
@@ -45,25 +45,8 @@ integer (possibly of class dvec)
 
 ## See also
 
-as.integer.classified mimic
-
-Other classified:
-[`[.classified()`](https://bergsmat.github.io/yamlet/reference/sub-.classified.md),
-`[<-.classified()`,
-[`[[.classified()`](https://bergsmat.github.io/yamlet/reference/sub-sub-.classified.md),
-`[[<-.classified()`,
-[`as.integer.classified()`](https://bergsmat.github.io/yamlet/reference/as.integer.classified.md),
-[`c.classified()`](https://bergsmat.github.io/yamlet/reference/c.classified.md),
-[`classified()`](https://bergsmat.github.io/yamlet/reference/classified.md),
-[`classified.classified()`](https://bergsmat.github.io/yamlet/reference/classified.classified.md),
-[`classified.data.frame()`](https://bergsmat.github.io/yamlet/reference/classified.data.frame.md),
-[`classified.default()`](https://bergsmat.github.io/yamlet/reference/classified.default.md),
-[`classified.dvec()`](https://bergsmat.github.io/yamlet/reference/classified.dvec.md),
-[`classified.factor()`](https://bergsmat.github.io/yamlet/reference/classified.factor.md),
-[`desolve.classified()`](https://bergsmat.github.io/yamlet/reference/desolve.classified.md),
-[`unclassified()`](https://bergsmat.github.io/yamlet/reference/unclassified.md),
-[`unclassified.classified()`](https://bergsmat.github.io/yamlet/reference/unclassified.classified.md),
-[`unclassified.data.frame()`](https://bergsmat.github.io/yamlet/reference/unclassified.data.frame.md)
+Other codify:
+[`codify()`](https://bergsmat.github.io/yamlet/reference/codify.md)
 
 ## Examples
 

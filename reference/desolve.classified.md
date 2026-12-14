@@ -35,21 +35,12 @@ dvec
 
 ## See also
 
-Other resolve:
+Other desolve:
 [`desolve()`](https://bergsmat.github.io/yamlet/reference/desolve.md),
 [`desolve.data.frame()`](https://bergsmat.github.io/yamlet/reference/desolve.data.frame.md),
 [`desolve.decorated()`](https://bergsmat.github.io/yamlet/reference/desolve.decorated.md),
 [`desolve.default()`](https://bergsmat.github.io/yamlet/reference/desolve.default.md),
-[`desolve.dvec()`](https://bergsmat.github.io/yamlet/reference/desolve.dvec.md),
-[`enscript.data.frame()`](https://bergsmat.github.io/yamlet/reference/enscript.data.frame.md),
-[`enscript.default()`](https://bergsmat.github.io/yamlet/reference/enscript.default.md),
-[`resolve()`](https://bergsmat.github.io/yamlet/reference/resolve.md),
-[`resolve.classified()`](https://bergsmat.github.io/yamlet/reference/resolve.classified.md),
-[`resolve.data.frame()`](https://bergsmat.github.io/yamlet/reference/resolve.data.frame.md),
-[`resolve.decorated()`](https://bergsmat.github.io/yamlet/reference/resolve.decorated.md),
-[`resolve.default()`](https://bergsmat.github.io/yamlet/reference/resolve.default.md),
-[`resolve.dvec()`](https://bergsmat.github.io/yamlet/reference/resolve.dvec.md),
-[`resolve.factor()`](https://bergsmat.github.io/yamlet/reference/resolve.factor.md)
+[`desolve.dvec()`](https://bergsmat.github.io/yamlet/reference/desolve.dvec.md)
 
 Other classified:
 [`[.classified()`](https://bergsmat.github.io/yamlet/reference/sub-.classified.md),
@@ -64,7 +55,6 @@ Other classified:
 [`classified.default()`](https://bergsmat.github.io/yamlet/reference/classified.default.md),
 [`classified.dvec()`](https://bergsmat.github.io/yamlet/reference/classified.dvec.md),
 [`classified.factor()`](https://bergsmat.github.io/yamlet/reference/classified.factor.md),
-[`codify.default()`](https://bergsmat.github.io/yamlet/reference/codify.default.md),
 [`unclassified()`](https://bergsmat.github.io/yamlet/reference/unclassified.md),
 [`unclassified.classified()`](https://bergsmat.github.io/yamlet/reference/unclassified.classified.md),
 [`unclassified.data.frame()`](https://bergsmat.github.io/yamlet/reference/unclassified.data.frame.md)

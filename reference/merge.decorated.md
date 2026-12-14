@@ -33,10 +33,7 @@ Other decorated:
 [`[.decorated()`](https://bergsmat.github.io/yamlet/reference/sub-.decorated.md),
 `[<-.decorated()`,
 [`[[.decorated()`](https://bergsmat.github.io/yamlet/reference/sub-sub-.decorated.md),
-`[[<-.decorated()`,
-[`as_categorical()`](https://bergsmat.github.io/yamlet/reference/as_categorical.md),
-[`as_categorical.decorated()`](https://bergsmat.github.io/yamlet/reference/as_categorical.decorated.md),
-`names<-.decorated()`
+`[[<-.decorated()`, `names<-.decorated()`
 
 ## Examples
 

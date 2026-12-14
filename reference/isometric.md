@@ -23,9 +23,7 @@ ggplot_isometric
 
 ## See also
 
-ggplot_add.ggplot_isometric
-
-Other isometric:
+Other metric:
 [`ggplot_add.ggplot_isometric()`](https://bergsmat.github.io/yamlet/reference/ggplot_add.ggplot_isometric.md),
 [`ggplot_add.ggplot_symmetric()`](https://bergsmat.github.io/yamlet/reference/ggplot_add.ggplot_symmetric.md),
 [`symmetric()`](https://bergsmat.github.io/yamlet/reference/symmetric.md)

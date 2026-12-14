@@ -43,8 +43,6 @@ integer (possibly of class dvec)
 
 ## See also
 
-codify.default
-
 Other classified:
 [`[.classified()`](https://bergsmat.github.io/yamlet/reference/sub-.classified.md),
 `[<-.classified()`,
@@ -57,7 +55,6 @@ Other classified:
 [`classified.default()`](https://bergsmat.github.io/yamlet/reference/classified.default.md),
 [`classified.dvec()`](https://bergsmat.github.io/yamlet/reference/classified.dvec.md),
 [`classified.factor()`](https://bergsmat.github.io/yamlet/reference/classified.factor.md),
-[`codify.default()`](https://bergsmat.github.io/yamlet/reference/codify.default.md),
 [`desolve.classified()`](https://bergsmat.github.io/yamlet/reference/desolve.classified.md),
 [`unclassified()`](https://bergsmat.github.io/yamlet/reference/unclassified.md),
 [`unclassified.classified()`](https://bergsmat.github.io/yamlet/reference/unclassified.classified.md),

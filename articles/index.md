@@ -8,5 +8,5 @@
   HTML](https://bergsmat.github.io/yamlet/articles/scripted-html.md):
 - [Scripted
   PDF](https://bergsmat.github.io/yamlet/articles/scripted-pdf.md):
-- [An Introduction to
-  Yamlet](https://bergsmat.github.io/yamlet/articles/yamlet-introduction.md):
+- [Getting Started with
+  Yamlet](https://bergsmat.github.io/yamlet/articles/yamlet.md):
