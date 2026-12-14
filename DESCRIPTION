@@ -1,7 +1,7 @@
 Package: yamlet
 Type: Package
 Title: Integrated Variable Metadata
-Version: 1.5.3
+Version: 1.5.4
 Authors@R: person(given = "Tim",
                   family = "Bergsma",
                   role = c("aut", "cre"),

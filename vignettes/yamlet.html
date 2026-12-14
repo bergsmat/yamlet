@@ -224,8 +224,8 @@ text-decoration: underline; }
   </ul>
 </nav>
 <h2 id="introduction">Introduction</h2>
-<p>In data science, it is easy for metadata to get separated from the variables it describes. Yamlet provides a platform-neutral mechanism for linking this metadata to the variables themselves. Disciplined use leads to variables that remain well-described throughout – and outside of – the original context.</p>
-<p>In an R script (or similar), “decorating” a data.frame with yamlet-coded text creates column attributes (labels, units, etc.) that generally persist until removed. Saving to storage with <code>io_csv()</code>, creates the expected csv file, but also a companion yaml file with the same base name. The yaml file stores the decorations in the same format as the original text. Reading the file (also with <code>io_csv()</code>) recovers the data and reconstitutes the attributes.</p>
+<p>In data science, it is easy for variable metadata to get separated from the variables themselves. Yamlet provides a platform-neutral mechanism for keeping variables and metadata linked. Disciplined use leads to variables that remain well-described throughout – and outside of – the original context.</p>
+<p>In an R script (or similar), “decorating” a data.frame with yamlet-coded text creates column attributes (labels, units, etc.) that generally persist until removed. Saving to storage with <code>io_csv()</code> creates the expected csv file, but also a companion yaml file with the same base name. The yaml file stores the decorations in the same format as the original text. Reading the file (also with <code>io_csv()</code>) recovers the data and reconstitutes the attributes.</p>
 <h2 id="a-first-example">A first example</h2>
 <p>To illustrate, we create some sample data. What follows is a minimal pharmacometric dataset, where each record is an event from a drug trial. Event types are either doses (<code>EVID == 1</code>) or observations of drug concentration in the test subject’s blood plasma (<code>EVID == 2</code>).</p>
 <div class="cell">
