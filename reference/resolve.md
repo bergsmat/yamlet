@@ -5,6 +5,9 @@ Generic, with methods
 [`resolve.decorated`](https://bergsmat.github.io/yamlet/reference/resolve.decorated.md)
 and
 [`resolve.dvec`](https://bergsmat.github.io/yamlet/reference/resolve.dvec.md).
+This function creates title attributes for continuous variables by
+concatenating labels and units. It converts factor-like variables to
+classified factors, remembering the mapping between levels and labels.
 
 ## Usage
 
@@ -25,6 +28,30 @@ resolve(x, ...)
 ## Value
 
 same as x
+
+## Details
+
+For decorated data.frames, `resolve(x, scripted = TRUE)` flexibly
+supports subscripts and superscripts for latex, html, and plotmath.
+Labels and units will be parsed using "spork" rules
+([`as_spork`](https://rdrr.io/pkg/spork/man/as_spork.html)).
+
+- `_` precedes a subscript.
+
+- `^` precedes a superscript.
+
+- `.` is used to force the termination of either a superscript or a
+  subscript where necessary.
+
+- Units should generally be written using `*`, `/`, and `^`; e.g.
+  `kg*m^2/s^2`.
+
+- A literal backslash followed by `n` represents a newline.
+
+- Greek letters are represented by their names, except where names are
+  enclosed in backticks.
+
+- Special characters mentioned above may be escaped with a backslash.
 
 ## See also
 

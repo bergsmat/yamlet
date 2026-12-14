@@ -3,9 +3,9 @@
 The yamlet package supports manipulation of variable metadata in yaml
 format. The most important function is
 [`decorate`](https://bergsmat.github.io/yamlet/reference/decorate.md):
-it lets you 'decorate' your data by attaching attributes coded in yaml
-format. Typically your data will be of class 'data.frame', but it could
-be anything that is essentially a named list.
+it lets you 'decorate' your data by attaching attributes coded using
+yamlet syntax. Typically your data will be of class 'data.frame', but it
+could be anything that is essentially a named list.
 
 ## Details
 
