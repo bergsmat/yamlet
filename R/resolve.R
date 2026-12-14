@@ -3,9 +3,30 @@
 #' Resolves implicit usage of default key 'guide' to explicit usage.
 #' Generic, with methods 
 #' \code{\link{resolve.decorated}} and \code{\link{resolve.dvec}}.
+#' This function creates title attributes for continuous variables
+#' by concatenating labels and units.  It converts factor-like
+#' variables to classified factors, remembering the mapping between
+#' levels and labels.
+#' 
+#' For decorated data.frames, \code{resolve(x, scripted = TRUE)} 
+#' flexibly supports subscripts and superscripts for latex, html, and plotmath. 
+#' Labels and units will be parsed using "spork" rules
+#' (\code{\link[spork]{as_spork}}).
+#' 
+#'   * `_` precedes a subscript.
+#'   * `^` precedes a superscript.
+#'   * `.` is used to force the termination of either a superscript or a subscript 
+#'   where necessary. 
+#'   * Units should generally be written using `*`, `/`, and `^`; e.g. `kg*m^2/s^2`.
+#'   * A literal backslash followed by `n` represents a newline. 
+#'   * Greek letters are represented by their names, except where names are 
+#'   enclosed in backticks.
+#'   * Special characters mentioned above may be escaped with a backslash.
+#'
 #' @param x object
 #' @param ... passed arguments
 #' @export
+#' @md
 #' @return same as x
 #' @family resolve
 #' @examples

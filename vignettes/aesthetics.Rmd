@@ -1,10 +1,10 @@
 ---
-title: "Yamlet Plot Aesthetics"
+title: "Specify Plot Aesthetics"
 author: "Tim Bergsma"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Yamlet Plot Aesthetics}
+  %\VignetteIndexEntry{Specify Plot Aesthetics}
   %\VignetteEncoding{UTF-8}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options: 

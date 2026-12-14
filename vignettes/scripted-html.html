@@ -12,9 +12,9 @@
 
 <meta name="author" content="Tim Bergsma" />
 
-<meta name="date" content="2026-12-11" />
+<meta name="date" content="2026-12-14" />
 
-<title>Scripted HTML</title>
+<title>Easy Subscripts and Superscripts (HTML)</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -563,17 +563,33 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 
-<h1 class="title toc-ignore">Scripted HTML</h1>
+<h1 class="title toc-ignore">Easy Subscripts and Superscripts
+(HTML)</h1>
 <h4 class="author">Tim Bergsma</h4>
-<h4 class="date">2026-12-11</h4>
+<h4 class="date">2026-12-14</h4>
 
 
 
 <p>The point of this exercise is to demonstrate flexible rendering of
-subscripts and superscripts. We want to write expressions for column
-labels and units that are fairly readable as they are, and yet can be
-easily rendered with equivalent results in plotmath, html, or pdf.</p>
-<p>First we load some packages.</p>
+subscripts and superscripts. We want to write expressions for labels and
+units that are fairly readable as they are, and yet can be easily
+rendered with equivalent results in plotmath, html, or pdf. The rules
+are as follows.</p>
+<ul>
+<li><code>_</code> precedes a subscript.</li>
+<li><code>^</code> precedes a superscript.</li>
+<li><code>.</code> is used to force the termination of either a
+superscript or a subscript where necessary.</li>
+<li>Units should generally be written using <code>*</code>,
+<code>/</code>, and <code>^</code>; e.g. <code>kg*m^2/s^2</code>.</li>
+<li>A literal backslash followed by <code>n</code> represents a
+newline.</li>
+<li>Greek letters are represented by their names, except where names are
+enclosed in backticks.</li>
+<li>Special characters mentioned above may be escaped with a
+backslash.</li>
+</ul>
+<p>Examples follow. First we load some packages.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(magrittr)</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(tablet)</span>

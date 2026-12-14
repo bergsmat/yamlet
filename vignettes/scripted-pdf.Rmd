@@ -1,7 +1,10 @@
 ---
-title: "Scripted PDF"
+title: "Easy Subscripts and Superscripts (PDF)"
 author: "Tim Bergsma"
 date: "`r Sys.Date()`"
+pkgdown:
+  as_is: true
+  extension: pdf
 output: 
   pdf_document:
     keep_tex: true
@@ -22,7 +25,7 @@ output:
       xcolor,
       upgreek
 vignette: >
-  %\VignetteIndexEntry{Scripted PDF}
+  %\VignetteIndexEntry{Easy Subscripts and Superscripts (PDF)}
   %\VignetteEncoding{UTF-8}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options: 
@@ -31,12 +34,22 @@ editor_options:
 
 The point of this exercise is to demonstrate flexible rendering of 
 subscripts and superscripts.  We want to write expressions for 
-column labels and units that are fairly readable as they are, and
+labels and units that are fairly readable as they are, and
 yet can be easily rendered with equivalent results in 
-plotmath, html, or pdf.
+plotmath, html, or pdf.  The rules are as follows.
 
-First we load some packages.
+  * `_` precedes a subscript.
+  * `^` precedes a superscript.
+  * `.` is used to force the termination of either a superscript or a subscript 
+    where necessary. 
+  * Units should generally be written using `*`, `/`, and `^`; e.g. `kg*m^2/s^2`.
+  * A literal backslash followed by `n` represents a newline. 
+  * Greek letters are represented by their names, except where names are 
+    enclosed in backticks.
+  * Special characters mentioned above may be escaped with a backslash.
 
+
+Examples follow.  First we load some packages.
 ```{r include = FALSE}
 knitr::opts_chunk$set(dpi = 600, out.width = '50%')
 ```

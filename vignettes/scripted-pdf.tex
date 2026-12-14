@@ -118,24 +118,46 @@
 \@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
 \makeatother
 \hypersetup{
-  pdftitle={Scripted PDF},
+  pdftitle={Easy Subscripts and Superscripts (PDF)},
   pdfauthor={Tim Bergsma},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
-\title{Scripted PDF}
+\title{Easy Subscripts and Superscripts (PDF)}
 \author{Tim Bergsma}
-\date{2026-12-11}
+\date{2026-12-14}
 
 \begin{document}
 \maketitle
 
 The point of this exercise is to demonstrate flexible rendering of
-subscripts and superscripts. We want to write expressions for column
-labels and units that are fairly readable as they are, and yet can be
-easily rendered with equivalent results in plotmath, html, or pdf.
+subscripts and superscripts. We want to write expressions for labels and
+units that are fairly readable as they are, and yet can be easily
+rendered with equivalent results in plotmath, html, or pdf. The rules
+are as follows.
 
-First we load some packages.
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\_} precedes a subscript.
+\item
+  \texttt{\^{}} precedes a superscript.
+\item
+  \texttt{.} is used to force the termination of either a superscript or
+  a subscript where necessary.
+\item
+  Units should generally be written using \texttt{*}, \texttt{/}, and
+  \texttt{\^{}}; e.g.~\texttt{kg*m\^{}2/s\^{}2}.
+\item
+  A literal backslash followed by \texttt{n} represents a newline.
+\item
+  Greek letters are represented by their names, except where names are
+  enclosed in backticks.
+\item
+  Special characters mentioned above may be escaped with a backslash.
+\end{itemize}
+
+Examples follow. First we load some packages.
 
 \begin{Shaded}
 \begin{Highlighting}[]

@@ -16,8 +16,29 @@ same as x
 }
 \description{
 Resolves implicit usage of default key 'guide' to explicit usage.
-Generic, with methods 
+Generic, with methods
 \code{\link{resolve.decorated}} and \code{\link{resolve.dvec}}.
+This function creates title attributes for continuous variables
+by concatenating labels and units.  It converts factor-like
+variables to classified factors, remembering the mapping between
+levels and labels.
+}
+\details{
+For decorated data.frames, \code{resolve(x, scripted = TRUE)}
+flexibly supports subscripts and superscripts for latex, html, and plotmath.
+Labels and units will be parsed using "spork" rules
+(\code{\link[spork]{as_spork}}).
+\itemize{
+\item \verb{_} precedes a subscript.
+\item \code{^} precedes a superscript.
+\item \code{.} is used to force the termination of either a superscript or a subscript
+where necessary.
+\item Units should generally be written using \code{*}, \code{/}, and \code{^}; e.g. \code{kg*m^2/s^2}.
+\item A literal backslash followed by \code{n} represents a newline.
+\item Greek letters are represented by their names, except where names are
+enclosed in backticks.
+\item Special characters mentioned above may be escaped with a backslash.
+}
 }
 \examples{
 library(tibble)
