@@ -44,6 +44,50 @@ jobs:
         shell: Rscript {0}
         run: |
           site_dir <- "docs"
+          site <- pkgdown::as_pkgdown(".")
+          topics <- site$topics
+          
+          reference_by_alias <- stats::setNames(
+            rep(topics$file_out, lengths(topics$alias)),
+            unlist(topics$alias, use.names = FALSE)
+          )
+          
+          articles <- site$vignettes$file_out
+          articles <- articles[grepl("\\.html$", articles)]
+          help_prefix <- "../help/"
+          
+          for (article in articles) {
+            path <- file.path(site_dir, article)
+            html <- xml2::read_html(path)
+            links <- xml2::xml_find_all(html, ".//a[starts-with(@href, '../help/')]")
+          
+            if (!length(links)) next
+          
+            href <- xml2::xml_attr(links, "href")
+            target <- substring(href, nchar(help_prefix) + 1L)
+            topic <- sub("[?#].*$", "", target)
+            suffix <- substring(target, nchar(topic) + 1L)
+          
+            alias <- vapply(topic, utils::URLdecode, character(1))
+            reference <- unname(reference_by_alias[alias])
+            found <- !is.na(reference)
+          
+            if (any(!found)) {
+              warning(article, ": no pkgdown topic for ",
+                      paste(unique(alias[!found]), collapse = ", "), call. = FALSE)
+            }
+          
+            if (any(found)) {
+              relative <- fs::path_rel(
+                file.path(site_dir, "reference", reference[found]),
+                start = dirname(path)
+              )
+              xml2::xml_set_attr(links[found], "href", paste0(relative, suffix[found]))
+              xml2::write_html(html, path)
+            }
+          
+            message(article, ": ", sum(found), " help link(s) updated")
+          }
       
           rewrite_links <- function(page, replacements) {
             path <- file.path(site_dir, page)
@@ -63,14 +107,13 @@ jobs:
           }
       
           rewrite_links("articles/yamlet.html", c(
-            "../help/yamlet" = "../reference/yamlet.html",
             "../html/00Index.html" = "../reference/index.html"
           ))
       
           rewrite_links("reference/yamlet.html", c(
             "../doc/yamlet.html" = "../articles/yamlet.html"
           ))
-          
+
       - name: Deploy to GitHub pages 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f # v4.8.0

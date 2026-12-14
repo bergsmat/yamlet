@@ -1,0 +1,83 @@
+---
+title: How Do I ...
+format:
+  html:
+    toc: true
+    embed-resources: true
+vignette: >
+  %\VignetteIndexEntry{How Do I ...}
+  %\VignetteEncoding{UTF-8}
+  %\VignetteEngine{quarto::html}
+editor_options: 
+  chunk_output_type: console
+---
+
+Here we present a collection of questions along with some provisional answers.
+We anticipate that many can be answered using a shared example. What follows is a minimal
+pharmacometric dataset, where each record is an event from a drug trial.
+Event types are either doses (`EVID == 1`) or observations of drug concentration
+in the test subject's blood plasma (`EVID == 2`).
+
+
+```{r}
+#| label: setup
+#| include: false
+
+# packages 
+
+library(yamlet)
+library(dplyr)
+library(magrittr)
+library(tibble)
+library(ggplot2)
+library(wrangle)
+
+# example data
+
+x <- tribble(
+  ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+  '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+  '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+  '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+  '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+  '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+  '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+  '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+  '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+)
+
+# example decorations
+
+x %<>% decorate('
+
+SUBJID: Subject Identifier
+STUDY:  Study Identifier
+AGE:    [ Age, year ]
+SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+WT:     [ Baseline Body Weight, kg ]
+TIME:   [ Time Since First Dose, h ]
+EVID:   [ Event Type, [ Observation: 0, Dose: 1 ]]
+AMT:    [ Dose Amount, mg ]
+DV:     [ Drug Concentration, ng/mL ]
+
+')
+
+```
+
+## Document the columns controlling sort order and uniqueness
+
+See the help for [`decorate_groups()`](../help/decorate_groups).
+
+  * `decorate_groups()` lets you name one or more columns whose
+  interaction ought to be unique for each row.  Often it makes sense
+  to sort or arrange the data.frame by these columns.
+  * `decorations_groups()` queries these columns.
+  * `group_by_decorations()` applies the grouping columns, e.g. 
+  to allow tests of completeness, uniqueness, and sort order.
+  
+```{r}
+x %>% decorate_groups(SUBJID, TIME, EVID) %>% decorations_groups
+x %>% decorate_groups(SUBJID, TIME, EVID) %>% group_by_decorations %>% status
+```
+
+
