@@ -136,7 +136,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] metaplot_0.8.4 dplyr_1.2.1    yamlet_1.5.6   ggplot2_4.0.5  magrittr_2.0.5
+    ## [1] metaplot_0.8.4 dplyr_1.2.1    yamlet_1.5.7   ggplot2_4.0.5  magrittr_2.0.5
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] tidyr_1.3.2         sass_0.5.0          generics_0.1.4     

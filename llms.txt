@@ -61,6 +61,8 @@ properly document figures, tables, and datasets.
 
 - [Specify Plot
   Aesthetics](https://bergsmat.github.io/yamlet/articles/aesthetics.md):
+- [How Do I
+  ...](https://bergsmat.github.io/yamlet/articles/questions.md):
 - [Easy Subscripts and Superscripts
   (HTML)](https://bergsmat.github.io/yamlet/articles/scripted-html.md):
 - [Easy Subscripts and Superscripts (PDF)
