@@ -2,16 +2,16 @@
 
 ## Introduction
 
-In data science, it is easy for metadata to get separated from the
-variables it describes. Yamlet provides a platform-neutral mechanism for
-linking this metadata to the variables themselves. Disciplined use leads
-to variables that remain well-described throughout – and outside of –
-the original context.
+In data science, it is easy for variable metadata to get separated from
+the variables themselves. Yamlet provides a platform-neutral mechanism
+for keeping variables and metadata linked. Disciplined use leads to
+variables that remain well-described throughout – and outside of – the
+original context.
 
 In an R script (or similar), “decorating” a data.frame with yamlet-coded
 text creates column attributes (labels, units, etc.) that generally
 persist until removed. Saving to storage with
-[`io_csv()`](https://bergsmat.github.io/yamlet/reference/io_csv.md),
+[`io_csv()`](https://bergsmat.github.io/yamlet/reference/io_csv.md)
 creates the expected csv file, but also a companion yaml file with the
 same base name. The yaml file stores the decorations in the same format
 as the original text. Reading the file (also with

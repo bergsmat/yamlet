@@ -71,8 +71,8 @@
 
     <section class="level2"><h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>In data science, it is easy for metadata to get separated from the variables it describes. Yamlet provides a platform-neutral mechanism for linking this metadata to the variables themselves. Disciplined use leads to variables that remain well-described throughout – and outside of – the original context.</p>
-<p>In an R script (or similar), “decorating” a data.frame with yamlet-coded text creates column attributes (labels, units, etc.) that generally persist until removed. Saving to storage with <code><a href="../reference/io_csv.html">io_csv()</a></code>, creates the expected csv file, but also a companion yaml file with the same base name. The yaml file stores the decorations in the same format as the original text. Reading the file (also with <code><a href="../reference/io_csv.html">io_csv()</a></code>) recovers the data and reconstitutes the attributes.</p>
+<p>In data science, it is easy for variable metadata to get separated from the variables themselves. Yamlet provides a platform-neutral mechanism for keeping variables and metadata linked. Disciplined use leads to variables that remain well-described throughout – and outside of – the original context.</p>
+<p>In an R script (or similar), “decorating” a data.frame with yamlet-coded text creates column attributes (labels, units, etc.) that generally persist until removed. Saving to storage with <code><a href="../reference/io_csv.html">io_csv()</a></code> creates the expected csv file, but also a companion yaml file with the same base name. The yaml file stores the decorations in the same format as the original text. Reading the file (also with <code><a href="../reference/io_csv.html">io_csv()</a></code>) recovers the data and reconstitutes the attributes.</p>
 </section><section class="level2"><h2 id="a-first-example">A first example<a class="anchor" aria-label="anchor" href="#a-first-example"></a>
 </h2>
 <p>To illustrate, we create some sample data. What follows is a minimal pharmacometric dataset, where each record is an event from a drug trial. Event types are either doses (<code>EVID == 1</code>) or observations of drug concentration in the test subject’s blood plasma (<code>EVID == 2</code>).</p>
@@ -189,7 +189,7 @@
 </div>
 </section><section class="level2"><h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
 </h2>
-<p>See <a href="../help/yamlet">Yamlet Syntax</a> for details on formatting metadata. See the <a href="../html/00Index.html">function index</a> to browse the main functions.</p>
+<p>See <a href="../reference/yamlet.html">Yamlet Syntax</a> for details on formatting metadata. See the <a href="../reference/index.html">function index</a> to browse the main functions.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
