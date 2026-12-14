@@ -38,6 +38,37 @@ jobs:
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
         shell: Rscript {0}
 
+      - name: Fix yamlet documentation links
+        shell: Rscript {0}
+        run: |
+          site_dir <- "docs"
+      
+          rewrite_links <- function(page, replacements) {
+            path <- file.path(site_dir, page)
+            html <- xml2::read_html(path)
+            links <- xml2::xml_find_all(html, ".//a[@href]")
+            hrefs <- xml2::xml_attr(links, "href")
+      
+            for (old in names(replacements)) {
+              matches <- which(hrefs == old)
+              if (length(matches)) {
+                xml2::xml_set_attr(links[matches], "href", replacements[[old]])
+              }
+              message(page, ": ", length(matches), " link(s) updated for ", old)
+            }
+      
+            xml2::write_html(html, path)
+          }
+      
+          rewrite_links("articles/yamlet.html", c(
+            "../help/yamlet" = "../reference/yamlet.html",
+            "../html/00Index.html" = "../reference/index.html"
+          ))
+      
+          rewrite_links("reference/yamlet.html", c(
+            "../doc/yamlet.html" = "../articles/yamlet.html"
+          ))
+          
       - name: Deploy to GitHub pages 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f # v4.8.0
