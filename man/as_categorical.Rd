@@ -25,7 +25,6 @@ is converted to a factor-ready variable.
 library(magrittr)
 library(tablet)
 library(kableExtra)
-library(yamlet)
 library(dplyr)
 library(tibble)
 
@@ -60,21 +59,30 @@ DV:     [ Drug Concentration, ng/mL ]
 ')
   
 # Note that DOSE is continuous.
+
+x$DOSE
+
+# Coercible to categorical.
+
+x$DOSE \%>\% as_categorical
+
 # Below, we summarize it as categorical.
-  
+
 x \%>\% 
   filter(EVID == 0) \%>\%
   as_categorical(DOSE) \%>\%
   resolve \%>\% 
   group_by(STUDYC) \%>\%
   select(STUDYC, DOSE, AGE, SEX, WT) \%>\%
-  tablet \%>\% 
+  tablet(Missing ~ NULL) \%>\% 
   as_kable \%>\%
   kable_classic
   
 }
 \seealso{
 Other as_categorical: 
-\code{\link{as_categorical.decorated}()}
+\code{\link{as_categorical.decorated}()},
+\code{\link{as_categorical.default}()},
+\code{\link{as_categorical.dvec}()}
 }
 \concept{as_categorical}

@@ -1,5 +1,5 @@
 ---
-title: "Specify Plot Aesthetics"
+title: Specify Plot Aesthetics
 author: "Tim Bergsma"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette

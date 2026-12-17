@@ -1,5 +1,5 @@
 ---
-title: "Easy Subscripts and Superscripts (HTML)"
+title: Easy Subscripts and Superscripts (HTML)
 author: "Tim Bergsma"
 date: "`r Sys.Date()`"
 output: 

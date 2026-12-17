@@ -96,11 +96,11 @@ io_csv.character <- function(
 #'
 #' @param x data.frame
 #' @param file passed to \code{\link[csv]{as.csv.data.frame}} (by method dispatch)
-#' @param ext = extension for metadata equivalent of x
+#' @param ext extension for metadata equivalent of x
 # coerce was passed to io_yamlet, which does not implement it
 # @param coerce logical; whether to coerce factor levels to guide; alternatively, a key for the levels
 #' @param meta passed as \code{con} to \code{\link{io_yamlet}}
-#' @param gz logical; guessed by default from \code{x}; if TRUE, '.gz' extension enforced present for (character) \code{file} and absent for default \code{meta}
+#' @param gz logical; guessed by default from \code{x}; if TRUE, '.gz' extension and compression enforced present for (character) \code{file} and absent for default \code{meta}
 #' @param useBytes passed to \code{\link{io_yamlet}}
 #' @param default_keys passed to \code{\link{io_yamlet}}
 #' @param ... passed to \code{\link[csv]{as.csv}} and to \code{\link{io_yamlet}}

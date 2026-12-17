@@ -20,11 +20,11 @@
 
 \item{file}{passed to \code{\link[csv]{as.csv.data.frame}} (by method dispatch)}
 
-\item{ext}{= extension for metadata equivalent of x}
+\item{ext}{extension for metadata equivalent of x}
 
 \item{meta}{passed as \code{con} to \code{\link{io_yamlet}}}
 
-\item{gz}{logical; guessed by default from \code{x}; if TRUE, '.gz' extension enforced present for (character) \code{file} and absent for default \code{meta}}
+\item{gz}{logical; guessed by default from \code{x}; if TRUE, '.gz' extension and compression enforced present for (character) \code{file} and absent for default \code{meta}}
 
 \item{useBytes}{passed to \code{\link{io_yamlet}}}
 

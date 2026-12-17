@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>How Do I … ?</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script>$(document).ready(function(){
+    if (typeof $('[data-toggle="tooltip"]').tooltip === 'function') {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
+    if ($('[data-toggle="popover"]').popover === 'function') {
+        $('[data-toggle="popover"]').popover();
+    }
+});
+</script>
+
+<style type="text/css">
+.lightable-minimal {
+border-collapse: separate;
+border-spacing: 16px 1px;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-minimal td {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal th {
+margin-left: 5px;
+margin-right: 5px;
+}
+.lightable-minimal thead tr:last-child th {
+border-bottom: 2px solid #00000050;
+empty-cells: hide;
+}
+.lightable-minimal tbody tr:first-child td {
+padding-top: 0.5em;
+}
+.lightable-minimal.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic {
+border-top: 0.16em solid #111111;
+border-bottom: 0.16em solid #111111;
+width: 100%;
+margin-bottom: 10px;
+margin: 10px 5px;
+}
+.lightable-classic tfoot tr td {
+border: 0;
+}
+.lightable-classic tfoot tr:first-child td {
+border-top: 0.14em solid #111111;
+}
+.lightable-classic caption {
+color: #222222;
+}
+.lightable-classic td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic thead tr:last-child th {
+border-bottom: 0.10em solid #111111;
+}
+.lightable-classic.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-classic-2 {
+border-top: 3px double #111111;
+border-bottom: 3px double #111111;
+width: 100%;
+margin-bottom: 10px;
+}
+.lightable-classic-2 tfoot tr td {
+border: 0;
+}
+.lightable-classic-2 tfoot tr:first-child td {
+border-top: 3px double #111111;
+}
+.lightable-classic-2 caption {
+color: #222222;
+}
+.lightable-classic-2 td {
+padding-left: 5px;
+padding-right: 5px;
+color: #222222;
+}
+.lightable-classic-2 th {
+padding-left: 5px;
+padding-right: 5px;
+font-weight: normal;
+color: #222222;
+}
+.lightable-classic-2 tbody tr:last-child td {
+border-bottom: 3px double #111111;
+}
+.lightable-classic-2 thead tr:last-child th {
+border-bottom: 1px solid #111111;
+}
+.lightable-classic-2.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #EEE;
+border-collapse: collapse;
+margin-bottom: 10px;
+}
+.lightable-material tfoot tr td {
+border: 0;
+}
+.lightable-material tfoot tr:first-child td {
+border-top: 1px solid #EEE;
+}
+.lightable-material th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+}
+.lightable-material td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+border-top: 1px solid #eeeeee;
+}
+.lightable-material.lightable-hover tbody tr:hover {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+background-color: #f5f5f5;
+}
+.lightable-material.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #ddd;
+}
+.lightable-material-dark {
+min-width: 100%;
+white-space: nowrap;
+table-layout: fixed;
+font-family: Roboto, sans-serif;
+border: 1px solid #FFFFFF12;
+border-collapse: collapse;
+margin-bottom: 10px;
+background-color: #363640;
+}
+.lightable-material-dark tfoot tr td {
+border: 0;
+}
+.lightable-material-dark tfoot tr:first-child td {
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark th {
+height: 56px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF60;
+}
+.lightable-material-dark td {
+height: 52px;
+padding-left: 16px;
+padding-right: 16px;
+color: #FFFFFF;
+border-top: 1px solid #FFFFFF12;
+}
+.lightable-material-dark.lightable-hover tbody tr:hover {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+background-color: #FFFFFF12;
+}
+.lightable-material-dark.lightable-striped tbody td {
+border: 0;
+}
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+border-bottom: 1px solid #FFFFFF12;
+}
+.lightable-paper {
+width: 100%;
+margin-bottom: 10px;
+color: #444;
+}
+.lightable-paper tfoot tr td {
+border: 0;
+}
+.lightable-paper tfoot tr:first-child td {
+border-top: 1px solid #00000020;
+}
+.lightable-paper thead tr:last-child th {
+color: #666;
+vertical-align: bottom;
+border-bottom: 1px solid #00000020;
+line-height: 1.15em;
+padding: 10px 5px;
+}
+.lightable-paper td {
+vertical-align: middle;
+border-bottom: 1px solid #00000010;
+line-height: 1.15em;
+padding: 7px 5px;
+}
+.lightable-paper.lightable-hover tbody tr:hover {
+background-color: #F9EEC1;
+}
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+background-color: #00000008;
+}
+.lightable-paper.lightable-striped tbody td {
+border: 0;
+}
+</style>
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">How Do I … ?</h1>
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#document-the-columns-controlling-sort-order-and-uniqueness" id="toc-document-the-columns-controlling-sort-order-and-uniqueness">Document the columns controlling sort order and uniqueness</a></li>
+  <li><a href="#write-and-read-gzipped-data" id="toc-write-and-read-gzipped-data">Write and read gzipped data</a></li>
+  <li><a href="#disambiguate-data-and-environment-objects-in-modify" id="toc-disambiguate-data-and-environment-objects-in-modify">Disambiguate data and environment objects in modify()</a></li>
+  <li><a href="#combine-decorated-datasets" id="toc-combine-decorated-datasets">Combine decorated datasets</a></li>
+  <li><a href="#ghost-bind-two-datasets" id="toc-ghost-bind-two-datasets">Ghost-bind two datasets</a></li>
+  <li><a href="#document-labels-and-guides-that-differ-by-row-groups" id="toc-document-labels-and-guides-that-differ-by-row-groups">Document labels and guides that differ by row groups</a></li>
+  <li><a href="#generate-decodes-for-codes" id="toc-generate-decodes-for-codes">Generate decodes for codes</a></li>
+  <li><a href="#view-code-decode-matches" id="toc-view-code-decode-matches">View code-decode matches</a></li>
+  <li><a href="#generate-codes-for-decodes" id="toc-generate-codes-for-decodes">Generate codes for decodes</a></li>
+  <li><a href="#treat-a-continuous-variable-as-categorical" id="toc-treat-a-continuous-variable-as-categorical">Treat a continuous variable as categorical</a></li>
+  <li><a href="#replace-column-names-with-titles" id="toc-replace-column-names-with-titles">Replace column names with titles</a></li>
+  <li><a href="#pre-specify-plot-aesthetics" id="toc-pre-specify-plot-aesthetics">Pre-specify plot aesthetics</a></li>
+  <li><a href="#remove-decorations-from-a-dataset" id="toc-remove-decorations-from-a-dataset">Remove decorations from a dataset</a></li>
+  <li><a href="#include-names-of-greek-letters-in-decorations" id="toc-include-names-of-greek-letters-in-decorations">Include names of Greek letters in decorations</a></li>
+  <li><a href="#drop-unused-levels-from-list-like-decorations" id="toc-drop-unused-levels-from-list-like-decorations">Drop unused levels from list-like decorations</a></li>
+  <li><a href="#make-na-an-actual-value-in-a-table" id="toc-make-na-an-actual-value-in-a-table">Make NA an actual value in a table</a></li>
+  <li><a href="#add-a-guide-level-to-a-categorical-variable" id="toc-add-a-guide-level-to-a-categorical-variable">Add a guide level to a categorical variable</a></li>
+  <li><a href="#reorder-guide-levels" id="toc-reorder-guide-levels">Reorder guide levels</a></li>
+  <li><a href="#coerce-haven-input-to-natural-type" id="toc-coerce-haven-input-to-natural-type">Coerce <code>haven</code> input to natural type</a></li>
+  </ul>
+</nav>
+<p>Here we present a collection of questions along with some provisional answers. We anticipate that many can be answered using a shared example. What follows is a minimal pharmacometric dataset <code>x</code>, where each record is an event from a drug trial. Event types are either doses (<code>EVID == 1</code>) or observations of drug concentration in the test subject’s blood plasma (<code>EVID == 0</code>). Two of these subjects have 24-hour observations of systolic blood pressure, captured in <code>y</code>.</p>
+<div class="cell" data-messages="false">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># packages </span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(yamlet)</span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: &#39;yamlet&#39;</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from &#39;package:stats&#39;:
+
+    filter</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: &#39;dplyr&#39;</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from &#39;package:stats&#39;:
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from &#39;package:base&#39;:
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(magrittr)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(wrangle)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tablet)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: &#39;kableExtra&#39;</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from &#39;package:tablet&#39;:
+
+    kbl</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from &#39;package:dplyr&#39;:
+
+    group_rows</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from &#39;package:yamlet&#39;:
+
+    footnote</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># example data</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>SUBJID,  <span class="sc">~</span>STUDY, <span class="sc">~</span>STUDYC,   <span class="sc">~</span>AGE, <span class="sc">~</span>SEX, <span class="sc">~</span>WT, <span class="sc">~</span>TIME, <span class="sc">~</span>EVID, <span class="sc">~</span>AMT, <span class="sc">~</span>DV,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-01&#39;</span>, <span class="dv">101</span>,    <span class="st">&#39;ABC-101&#39;</span>,  <span class="dv">45</span>,   <span class="dv">0</span>,    <span class="dv">70</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">20</span>,   <span class="cn">NA</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-01&#39;</span>, <span class="dv">101</span>,    <span class="st">&#39;ABC-101&#39;</span>,  <span class="dv">45</span>,   <span class="dv">0</span>,    <span class="dv">70</span>,  <span class="dv">1</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">1</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-02&#39;</span>, <span class="dv">101</span>,    <span class="st">&#39;ABC-101&#39;</span>,  <span class="dv">50</span>,   <span class="dv">1</span>,    <span class="dv">75</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">40</span>,   <span class="cn">NA</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;101-02&#39;</span>, <span class="dv">101</span>,    <span class="st">&#39;ABC-101&#39;</span>,  <span class="dv">50</span>,   <span class="dv">1</span>,    <span class="dv">75</span>,  <span class="dv">2</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,   <span class="dv">10</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-01&#39;</span>, <span class="dv">201</span>,    <span class="st">&#39;XYZ-201&#39;</span>,  <span class="dv">55</span>,   <span class="dv">1</span>,    <span class="dv">80</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">20</span>,   <span class="cn">NA</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-01&#39;</span>, <span class="dv">201</span>,    <span class="st">&#39;XYZ-201&#39;</span>,  <span class="dv">55</span>,   <span class="dv">1</span>,    <span class="dv">80</span>,  <span class="dv">4</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">5</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-02&#39;</span>, <span class="dv">201</span>,    <span class="st">&#39;XYZ-201&#39;</span>,  <span class="dv">35</span>,   <span class="dv">0</span>,    <span class="dv">65</span>,  <span class="dv">0</span>,     <span class="dv">1</span>,     <span class="dv">40</span>,   <span class="cn">NA</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-02&#39;</span>, <span class="dv">201</span>,    <span class="st">&#39;XYZ-201&#39;</span>,  <span class="dv">35</span>,   <span class="dv">0</span>,    <span class="dv">65</span>,  <span class="dv">8</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">3</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co"># example decorations</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&lt;&gt;%</span> <span class="fu">decorate</span>(<span class="st">&#39;</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="st">SUBJID: Subject Identifier</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="st">STUDY:  Study Identifier</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="st">STUDYC: Study Identifier</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="st">AGE:    [ Age, year ]</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="st">SEX:    [ Sex, [ Male: 1, Female: 0 ]]</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="st">WT:     [ Baseline Body Weight, kg ]</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="st">TIME:   [ Time Since First Dose, h ]</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="st">EVID:   [ Event Type, [ Observation: 0, Dose: 1, Other: 2]]</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="st">AMT:    [ Dose Amount, mg ]</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="st">DV:     [ Drug Concentration, ng/mL ]</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span>)</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a><span class="co"># blood pressure data</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>SUBJID,  <span class="sc">~</span>STUDY, <span class="sc">~</span>STUDYC,    <span class="sc">~</span>AGE, <span class="sc">~</span>SEX, <span class="sc">~</span>WT, <span class="sc">~</span>TIME, <span class="sc">~</span>EVID, <span class="sc">~</span>AMT, <span class="sc">~</span>DV,</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-01&#39;</span>, <span class="dv">201</span>,    <span class="st">&#39;XYZ-201&#39;</span>,  <span class="dv">55</span>,   <span class="dv">1</span>,    <span class="dv">80</span>,  <span class="dv">4</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">130</span>,</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;201-02&#39;</span>, <span class="dv">201</span>,    <span class="st">&#39;XYZ-201&#39;</span>,  <span class="dv">35</span>,   <span class="dv">0</span>,    <span class="dv">65</span>,  <span class="dv">8</span>,     <span class="dv">0</span>,     <span class="cn">NA</span>,    <span class="dv">120</span></span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<h2 id="document-the-columns-controlling-sort-order-and-uniqueness">Document the columns controlling sort order and uniqueness</h2>
+<p>See the help for <a href="../help/decorate_groups">decorate_groups()</a>.</p>
+<ul>
+<li><code>decorate_groups()</code> lets you name one or more columns whose interaction ought to be unique for each row. Often it makes sense to sort or arrange the data.frame by these columns.</li>
+<li><code>decorations_groups()</code> queries these columns.</li>
+<li><code>group_by_decorations()</code> applies the grouping columns, e.g.  to allow tests of completeness, uniqueness, and sort order.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">decorate_groups</span>(SUBJID, TIME, EVID) <span class="sc">%&gt;%</span> decorations_groups</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;SUBJID&quot; &quot;TIME&quot;   &quot;EVID&quot;  </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">decorate_groups</span>(SUBJID, TIME, EVID) <span class="sc">%&gt;%</span> group_by_decorations <span class="sc">%&gt;%</span> status</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Source: local data frame [8 x 10]
+Groups:  SUBJID TIME EVID 
+NAs: 0
+duplicates: 0
+unsorted: 0</code></pre>
+</div>
+</div>
+<h2 id="write-and-read-gzipped-data">Write and read gzipped data</h2>
+<p>Big data? Compress it when saving by <a href="../help/io_csv.data.frame">adding .gz</a> to the file name, e.g.</p>
+<ul>
+<li><code>x %&gt;% io_csv(&#39;file.csv.gz&#39;)</code> or equivalently</li>
+<li><code>x %&gt;% io_csv(&#39;file.csv&#39;, gz = TRUE)</code>.</li>
+</ul>
+<p>The yaml file will not be compressed. For reading the result, use</p>
+<ul>
+<li><code>x &lt;- io_csv(&#39;file.csv.gz&#39;)</code> or</li>
+<li><code>x &lt;- io_csv(&#39;file.csv&#39;, gz = TRUE)</code>.</li>
+</ul>
+<p>Also fine to gzip either or both files with third-party tools, since R auto-detects and silently reads gzip format. Pass connections for total control of name and compression:</p>
+<ul>
+<li><code>x %&gt;% io_csv( gzfile(&quot;file.csv&quot;), meta = gzfile(&quot;file.yaml&quot;))</code>.</li>
+</ul>
+<h2 id="disambiguate-data-and-environment-objects-in-modify">Disambiguate data and environment objects in modify()</h2>
+<p><a href="../help/modify.default">modify()</a> distinguishes <code>.data</code> and <code>.env</code>, just as <code>mutate()</code> does. If a name is present both in a variable’s attributes and in the global environment, you can choose among them.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>label <span class="ot">&lt;-</span> <span class="st">&#39;Protocol&#39;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(STUDY)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- STUDY
+ - label: Study Identifier</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">modify</span>(STUDY, <span class="at">title =</span> label) <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(STUDY)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- STUDY
+ - label: Study Identifier
+ - title: Study Identifier</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">modify</span>(STUDY, <span class="at">title =</span> .env<span class="sc">$</span>label) <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(STUDY)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- STUDY
+ - label: Study Identifier
+ - title: Protocol</code></pre>
+</div>
+</div>
+<h2 id="combine-decorated-datasets">Combine decorated datasets</h2>
+<p><code>dplyr::bind_rows()</code> will combine two data.frames, preserving the decorations. If decorations are in conflict, it takes the first-available and gives a warning. For list-like decorations (e.g. guides) it concatenates the lists, removing duplicate items.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># notice that y has no decorations</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>y <span class="sc">%&gt;%</span> decorations</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- SUBJID: 
+- STUDY: 
+- STUDYC: 
+- AGE: 
+- SEX: 
+- WT: 
+- TIME: 
+- EVID: 
+- AMT: 
+- DV: </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># actually, we can decorate y using x!</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>y <span class="sc">%&gt;%</span> <span class="fu">decorate</span>(x) <span class="sc">%&gt;%</span> decorations <span class="co"># no additional rows</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- SUBJID
+ - label: Subject Identifier
+- STUDY
+ - label: Study Identifier
+- STUDYC
+ - label: Study Identifier
+- AGE
+ - label: Age
+ - guide: year
+- SEX
+ - label: Sex
+ - guide
+  - Male: 1
+  - Female: 0
+- WT
+ - label: Baseline Body Weight
+ - guide: kg
+- TIME
+ - label: Time Since First Dose
+ - guide: h
+- EVID
+ - label: Event Type
+ - guide
+  - Observation: 0
+  - Dose: 1
+  - Other: 2
+- AMT
+ - label: Dose Amount
+ - guide: mg
+- DV
+ - label: Drug Concentration
+ - guide: ng/mL</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># we can bind x and y to combine rows and decorations</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>(y) <span class="sc">%&gt;%</span> resolve</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 10
+   SUBJID STUDY  STUDYC  AGE    SEX     WT     TIME   EVID        AMT    DV    
+   &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt;  &lt;dvec&gt; &lt;clfac&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;clfac&gt;     &lt;dvec&gt; &lt;dvec&gt;
+ 1 101-01 101    ABC-101 45     Female  70     0      Dose        20      NA   
+ 2 101-01 101    ABC-101 45     Female  70     1      Observation NA       1   
+ 3 101-02 101    ABC-101 50     Male    75     0      Dose        40      NA   
+ 4 101-02 101    ABC-101 50     Male    75     2      Observation NA      10   
+ 5 201-01 201    XYZ-201 55     Male    80     0      Dose        20      NA   
+ 6 201-01 201    XYZ-201 55     Male    80     4      Observation NA       5   
+ 7 201-02 201    XYZ-201 35     Female  65     0      Dose        40      NA   
+ 8 201-02 201    XYZ-201 35     Female  65     8      Observation NA       3   
+ 9 201-01 201    XYZ-201 55     Male    80     4      Observation NA     130   
+10 201-02 201    XYZ-201 35     Female  65     8      Observation NA     120   </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if y has conflicting decorations, those in x take precedence</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>(<span class="fu">decorate</span>(y, <span class="st">&#39;SEX: [ Sex, [ Female: 0, Male: 1]]&#39;</span>)) <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(SEX)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- SEX
+ - label: Sex
+ - guide
+  - Male: 1
+  - Female: 0</code></pre>
+</div>
+</div>
+<h2 id="ghost-bind-two-datasets">Ghost-bind two datasets</h2>
+<p>You can use <code>bind_rows(x %&gt;% slice(0), y)</code> such that you just get back <code>y</code>, but with the column order and decorations of <code>x</code>. Useful when you have an existing dataset that you need to imitate (but not include).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(x <span class="sc">%&gt;%</span> <span class="fu">slice</span>(<span class="dv">0</span>), <span class="fu">rev</span>(y)) <span class="sc">%&gt;%</span> resolve</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 10
+  SUBJID STUDY  STUDYC  AGE    SEX     WT     TIME   EVID        AMT    DV    
+  &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt;  &lt;dvec&gt; &lt;clfac&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;clfac&gt;     &lt;dvec&gt; &lt;dvec&gt;
+1 201-01 201    XYZ-201 55     Male    80     4      Observation NA     130   
+2 201-02 201    XYZ-201 35     Female  65     8      Observation NA     120   </code></pre>
+</div>
+</div>
+<h2 id="document-labels-and-guides-that-differ-by-row-groups">Document labels and guides that differ by row groups</h2>
+<p>In the examples, <code>x</code> and <code>y</code> both have a DV column, but the meanings are very different. Conditional decorations can account for the differences. Here we provide each dataset a distinctive TYPE, and use that as a row group identifier to disambiguate the conditional decorations.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  x <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">TYPE =</span> <span class="fu">ifelse</span>(EVID <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)),</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  y <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">TYPE =</span> <span class="dv">2</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&lt;&gt;%</span> <span class="fu">arrange</span>(SUBJID, TIME, EVID, TYPE)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co"># now DV has two meanings, depending on TYPE.</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co"># we (re)decorate.</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&lt;&gt;%</span> <span class="fu">redecorate</span>(<span class="st">&#39;</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="st">TYPE:   [ DV Type, [ Dose: 0, PK: 1, PD: 2 ]]</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="st">DV:     [</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="st">          label: [</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="st">            TYPE == 0: (Dose Record),</span></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a><span class="st">            TYPE == 1: Plasma Drug Concentration,</span></span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a><span class="st">            TYPE == 2: Systolic Blood Pressure</span></span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a><span class="st">          ],</span></span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a><span class="st">          guide: [</span></span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a><span class="st">            TYPE == 0: (Dose Record),</span></span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a><span class="st">            TYPE == 1: ng/mL,</span></span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a><span class="st">            TYPE == 2: 1/min</span></span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a><span class="st">          ]</span></span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a><span class="st">        ]</span></span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span>)</span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a><span class="co"># now DV has ambiguous decorations</span></span>
+<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(DV)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- DV
+ - label
+  - TYPE == 0: (Dose Record)
+  - TYPE == 1: Plasma Drug Concentration
+  - TYPE == 2: Systolic Blood Pressure
+ - guide
+  - TYPE == 0: (Dose Record)
+  - TYPE == 1: ng/mL
+  - TYPE == 2: 1/min</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># but the relevant decorations are &quot;promoted&quot;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># when data is filtered to one condition</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="co"># essential skill for plotting!</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&gt;%</span> <span class="fu">filter</span>(TYPE <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(DV)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- DV
+ - label: Systolic Blood Pressure
+ - guide: 1/min</code></pre>
+</div>
+</div>
+<h2 id="generate-decodes-for-codes">Generate decodes for codes</h2>
+<p>The combined dataset above gives us a chance to illustrate useful data reduction using <a href="../help/mimic">mimic()</a>. STUDYC is really just text labels (decodes) for the integer values in STUDY. These can be given once, as decorations, saving a whole column at very little cost.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&lt;&gt;%</span> <span class="fu">mutate</span>(<span class="at">STUDY =</span> STUDY <span class="sc">%&gt;%</span> <span class="fu">mimic</span>(STUDYC)) <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="sc">-</span>STUDYC)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>z</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 10
+   SUBJID STUDY  AGE    SEX    WT     TIME   EVID   AMT    DV     TYPE  
+   &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt;
+ 1 101-01 101    45     0      70     0      1      20      NA    0     
+ 2 101-01 101    45     0      70     1      0      NA       1    1     
+ 3 101-02 101    50     1      75     0      1      40      NA    0     
+ 4 101-02 101    50     1      75     2      0      NA      10    1     
+ 5 201-01 201    55     1      80     0      1      20      NA    0     
+ 6 201-01 201    55     1      80     4      0      NA       5    1     
+ 7 201-01 201    55     1      80     4      0      NA     130    2     
+ 8 201-02 201    35     0      65     0      1      40      NA    0     
+ 9 201-02 201    35     0      65     8      0      NA       3    1     
+10 201-02 201    35     0      65     8      0      NA     120    2     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&gt;%</span> resolve</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 10
+   SUBJID STUDY   AGE    SEX     WT     TIME   EVID        AMT    DV     TYPE   
+   &lt;dvec&gt; &lt;clfac&gt; &lt;dvec&gt; &lt;clfac&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;clfac&gt;     &lt;dvec&gt; &lt;dvec&gt; &lt;clfac&gt;
+ 1 101-01 ABC-101 45     Female  70     0      Dose        20      NA    Dose   
+ 2 101-01 ABC-101 45     Female  70     1      Observation NA       1    PK     
+ 3 101-02 ABC-101 50     Male    75     0      Dose        40      NA    Dose   
+ 4 101-02 ABC-101 50     Male    75     2      Observation NA      10    PK     
+ 5 201-01 XYZ-201 55     Male    80     0      Dose        20      NA    Dose   
+ 6 201-01 XYZ-201 55     Male    80     4      Observation NA       5    PK     
+ 7 201-01 XYZ-201 55     Male    80     4      Observation NA     130    PD     
+ 8 201-02 XYZ-201 35     Female  65     0      Dose        40      NA    Dose   
+ 9 201-02 XYZ-201 35     Female  65     8      Observation NA       3    PK     
+10 201-02 XYZ-201 35     Female  65     8      Observation NA     120    PD     </code></pre>
+</div>
+</div>
+<h2 id="view-code-decode-matches">View code-decode matches</h2>
+<p>An easy way to verify code-decode matches is with <code>wrangle::enumerate()</code> (or <code>itemize()</code>). Notice that <code>STUDYC</code> is reconstituted on-the-fly.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&gt;%</span> <span class="fu">enumerate</span>(STUDY, <span class="at">STUDYC =</span> <span class="fu">resolve</span>(STUDY))</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+# Groups:   STUDY [2]
+  STUDY  STUDYC  count
+  &lt;dvec&gt; &lt;clfac&gt; &lt;int&gt;
+1 101    ABC-101     4
+2 201    XYZ-201     6</code></pre>
+</div>
+</div>
+<h2 id="generate-codes-for-decodes">Generate codes for decodes</h2>
+<p>Above, we saw that <code>mimic()</code> generates decodes for an existing code-like variable. In contrast, <a href="../help/codify">codify()</a> generates codes for an existing decode-like variable. Here, we convert character <code>SUBJID</code> to integer, without loss of information. <code>offset</code> is arbitrary, and included here for heuristic value.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&lt;&gt;%</span> <span class="fu">mutate</span>(<span class="at">SUBJID =</span> <span class="fu">codify</span>(SUBJID, <span class="at">offset =</span> <span class="dv">1000</span>))</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="co"># z$SUBJID %&lt;&gt;% codify(offset = 1000) # cleaner</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>z <span class="sc">%&gt;%</span> <span class="fu">itemize</span>(SUBJID, <span class="at">DECODE =</span> <span class="fu">resolve</span>(SUBJID))</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+# Groups:   SUBJID, DECODE [4]
+  SUBJID DECODE 
+  &lt;dvec&gt; &lt;clfac&gt;
+1 1001   101-01 
+2 1002   101-02 
+3 1003   201-01 
+4 1004   201-02 </code></pre>
+</div>
+</div>
+<h2 id="treat-a-continuous-variable-as-categorical">Treat a continuous variable as categorical</h2>
+<p>In our dataset, AMT is a continuous variable. But since it consists of a small number of discrete values, it could be used categorically, e.g. to stratify a demographics table. We illustrate using <a href="../help/as_categorical">as_categorical()</a>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>demog <span class="ot">&lt;-</span> x <span class="sc">%&gt;%</span> </span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(EVID <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(SUBJID) <span class="sc">%&gt;%</span> </span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  constant <span class="sc">%&gt;%</span> </span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(EVID, DV, STUDY, TIME, STUDYC))</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>demog</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+# Groups:   SUBJID [4]
+  SUBJID AGE    SEX    WT     AMT   
+  &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt; &lt;dvec&gt;
+1 101-01 45     0      70     20    
+2 101-02 50     1      75     40    
+3 201-01 55     1      80     20    
+4 201-02 35     0      65     40    </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>demog <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(AMT)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- AMT
+ - label: Dose Amount
+ - guide: mg</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>demog <span class="sc">%&lt;&gt;%</span> <span class="fu">as_categorical</span>(AMT)</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>demog <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(AMT)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- AMT
+ - label: Dose Amount
+ - guide
+  - 20 mg: 20
+  - 40 mg: 40</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>demog <span class="sc">%&gt;%</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AMT) <span class="sc">%&gt;%</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(AMT, AGE, SEX, WT) <span class="sc">%&gt;%</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  resolve <span class="sc">%&gt;%</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tablet</span>(Missing <span class="sc">~</span> <span class="cn">NULL</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>  as_kable <span class="sc">%&gt;%</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  kable_classic</span></code></pre></div>
+<div class="cell-output-display">
+<table class="lightable-classic caption-top" style="font-family: &quot;Arial Narrow&quot;, &quot;Source Sans Pro&quot;, sans-serif; margin-left: auto; margin-right: auto;">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">20 mg<br>
+(N = 2)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">40 mg<br>
+(N = 2)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">All<br>
+(N = 4)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-grouplength="2">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Age (year)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Mean (SD)</td>
+<td style="text-align: left;">50 (7.07)</td>
+<td style="text-align: left;">42.5 (10.6)</td>
+<td style="text-align: left;">46.2 (8.54)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Median (range)</td>
+<td style="text-align: left;">50 (45, 55)</td>
+<td style="text-align: left;">42.5 (35, 50)</td>
+<td style="text-align: left;">47.5 (35, 55)</td>
+</tr>
+<tr class="even" data-grouplength="2">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Sex</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Male</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">2 (50%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Female</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">2 (50%)</td>
+</tr>
+<tr class="odd" data-grouplength="2">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Baseline Body Weight (kg)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Mean (SD)</td>
+<td style="text-align: left;">75 (7.07)</td>
+<td style="text-align: left;">70 (7.07)</td>
+<td style="text-align: left;">72.5 (6.45)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Median (range)</td>
+<td style="text-align: left;">75 (70, 80)</td>
+<td style="text-align: left;">70 (65, 75)</td>
+<td style="text-align: left;">72.5 (65, 80)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="replace-column-names-with-titles">Replace column names with titles</h2>
+<p><a href="../help/modify">modify()</a> lets you manipulate attributes collectively, in an environment where the column name is available as <code>name</code>. We take advantage of this to make simple summary tables with more-informative headers, calculated from the attributes.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(SUBJID) <span class="sc">%&gt;%</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  constant <span class="sc">%&gt;%</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">STUDY =</span> STUDY <span class="sc">%&gt;%</span> <span class="fu">mimic</span>(STUDYC)) <span class="sc">%&gt;%</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(STUDY) <span class="sc">%&gt;%</span></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(STUDY, AGE, WT) <span class="sc">%&gt;%</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">AGE =</span> <span class="fu">mean</span>(AGE) <span class="sc">%&gt;%</span> <span class="fu">signif</span>(<span class="dv">3</span>), </span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">WT =</span> <span class="fu">mean</span>(WT) <span class="sc">%&gt;%</span> <span class="fu">signif</span>(<span class="dv">3</span>),</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">N =</span> <span class="fu">n</span>()</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">decorate</span>(x) <span class="sc">%&gt;%</span></span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>  resolve <span class="sc">%&gt;%</span></span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">modify</span>(<span class="sc">-</span>STUDY, <span class="sc">-</span>N, <span class="at">name =</span> title) <span class="sc">%&gt;%</span> </span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">modify</span>(STUDY, <span class="at">name =</span> label) <span class="sc">%&gt;%</span></span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>  kbl <span class="sc">%&gt;%</span></span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>  kable_classic</span></code></pre></div>
+<div class="cell-output-display">
+<table class="lightable-classic caption-top" style="font-family: &quot;Arial Narrow&quot;, &quot;Source Sans Pro&quot;, sans-serif; margin-left: auto; margin-right: auto;">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Study Identifier</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Age (year)</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Baseline Body Weight (kg)</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">N</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ABC-101</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">XYZ-201</td>
+<td style="text-align: right;">45.0</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="pre-specify-plot-aesthetics">Pre-specify plot aesthetics</h2>
+<p>Just like you can include a list of decodes in your decorations, you can include a list of colors also! This also holds for any other attribute that ggplot supports. ggplot will respect these choices when plotting a decorated data.frame. This means you can ensure that TRT1 gets “red” “dashed line” in all your plots, regardless how many treatments are in that particular plot. See <a href="plot-aesthetics.html">Specify Plot Aesthetics</a>.</p>
+<h2 id="remove-decorations-from-a-dataset">Remove decorations from a dataset</h2>
+<p><code>x %&gt;% modify(guide = NULL)</code>: removes all guides from all variables. <code>x %&gt;% modify(SEX, EVID, guide = NULL)</code> removes guides from just the indicated variables. All the dplyr conventions work, such as <code>modify(-EVID, guide = NULL)</code> removes guide from all variables except <code>EVID</code>. Same applies for labels, etc. Use <a href="../help/undecorate">undecorate(x)</a> to remove all but the most basic attributes.</p>
+<h2 id="include-names-of-greek-letters-in-decorations">Include names of Greek letters in decorations</h2>
+<p><code>x %&gt;% resolve(scripted = TRUE)</code> converts names of Greek letters to symbols. If you want the literal name, say <code>alpha</code>, you need to put it in backticks. Note well: If it is standalone (not embedded in a longer expression) you need outer quotes around the backticks: <code>&quot;`alpha`&quot;</code>. See <a href="scripted-html.html">Easy Subscripts and Superscripts</a>.</p>
+<h2 id="drop-unused-levels-from-list-like-decorations">Drop unused levels from list-like decorations</h2>
+<p>You can use <a href="../help/drop_unused">drop_unused()</a> as illustrated.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>x<span class="sc">%$%</span> EVID <span class="sc">%&gt;%</span> <span class="fu">attr</span>(<span class="st">&#39;guide&#39;</span>)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$Observation
+[1] 0
+
+$Dose
+[1] 1
+
+$Other
+[1] 2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>x<span class="sc">%$%</span> EVID <span class="sc">%&gt;%</span> drop_unused <span class="sc">%&gt;%</span> <span class="fu">attr</span>(<span class="st">&#39;guide&#39;</span>)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$Observation
+[1] 0
+
+$Dose
+[1] 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> drop_unused <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(EVID)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- EVID
+ - label: Event Type
+ - guide
+  - Observation: 0
+  - Dose: 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> resolve <span class="sc">%&gt;%</span> drop_unused <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(EVID)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- EVID
+ - label: Event Type
+ - codelist
+  - 0: Observation
+  - 1: Dose</code></pre>
+</div>
+</div>
+<h2 id="make-na-an-actual-value-in-a-table">Make NA an actual value in a table</h2>
+<p>If you want NA to be an actual value in your table, you need to do <code>x %&gt;% resolve(exclude = NULL)</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Here we introduce an NA value of a categorical value.</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Then we redecorate to make NA a recognized level (label optional).</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="co"># resolve(exclude = NULL) makes it show up as a separate row.</span></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(SUBJID) <span class="sc">%&gt;%</span></span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>  constant <span class="sc">%&gt;%</span></span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SEX =</span> <span class="fu">case_when</span>(SUBJID <span class="sc">==</span> <span class="st">&#39;101-01&#39;</span> <span class="sc">~</span> <span class="cn">NA</span>, <span class="cn">TRUE</span> <span class="sc">~</span> SEX)) <span class="sc">%&gt;%</span></span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">redecorate</span>(<span class="st">&#39;SEX: [ Sex, [ Female: 0, Male: 1, Unreported: NA ]]&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(STUDY) <span class="sc">%&gt;%</span></span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(STUDY, AGE, WT, SEX) <span class="sc">%&gt;%</span></span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">resolve</span>(<span class="at">exclude =</span> <span class="cn">NULL</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tablet</span>(Missing <span class="sc">~</span> <span class="cn">NULL</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>  as_kable <span class="sc">%&gt;%</span></span>
+<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a>  kable_classic</span></code></pre></div>
+<div class="cell-output-display">
+<table class="lightable-classic caption-top" style="font-family: &quot;Arial Narrow&quot;, &quot;Source Sans Pro&quot;, sans-serif; margin-left: auto; margin-right: auto;">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">101<br>
+(N = 2)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">201<br>
+(N = 2)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">All<br>
+(N = 4)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-grouplength="2">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Age (year)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Mean (SD)</td>
+<td style="text-align: left;">47.5 (3.54)</td>
+<td style="text-align: left;">45 (14.1)</td>
+<td style="text-align: left;">46.2 (8.54)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Median (range)</td>
+<td style="text-align: left;">47.5 (45, 50)</td>
+<td style="text-align: left;">45 (35, 55)</td>
+<td style="text-align: left;">47.5 (35, 55)</td>
+</tr>
+<tr class="even" data-grouplength="2">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Baseline Body Weight (kg)</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Mean (SD)</td>
+<td style="text-align: left;">72.5 (3.54)</td>
+<td style="text-align: left;">72.5 (10.6)</td>
+<td style="text-align: left;">72.5 (6.45)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Median (range)</td>
+<td style="text-align: left;">72.5 (70, 75)</td>
+<td style="text-align: left;">72.5 (65, 80)</td>
+<td style="text-align: left;">72.5 (65, 80)</td>
+</tr>
+<tr class="odd" data-grouplength="3">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Sex</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Female</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">1 (25%)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Male</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">2 (50%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Unreported</td>
+<td style="text-align: left;">1 (50%)</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1 (25%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="add-a-guide-level-to-a-categorical-variable">Add a guide level to a categorical variable</h2>
+<p>Perhaps the simplest way to add a guide level is to operate on the attribute directly.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">decorations</span>(EVID)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- EVID
+ - label: Event Type
+ - guide
+  - Observation: 0
+  - Dose: 1
+  - Other: 2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> </span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">modify</span>(EVID, <span class="at">guide =</span> <span class="fu">c</span>(guide, <span class="fu">list</span>(<span class="st">`</span><span class="at">Dose-Reset</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">4</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">decorations</span>(EVID)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>- EVID
+ - label: Event Type
+ - guide
+  - Observation: 0
+  - Dose: 1
+  - Other: 2
+  - Dose-Reset: 4</code></pre>
+</div>
+</div>
+<h2 id="reorder-guide-levels">Reorder guide levels</h2>
+<p>The guide attribute is a list. Reorder it with <a href="../help/reorder.list">reorder.list()</a> using the same syntax as <code>dplyr::select()</code>. Use the actual values for un-named elements, if any. You may need backticks to treat a value as a name.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&lt;&gt;%</span> <span class="fu">modify</span>(EVID, <span class="at">guide =</span> <span class="fu">c</span>(guide, <span class="fu">list</span>(<span class="dv">4</span>)))</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(x<span class="sc">$</span>EVID, <span class="st">&#39;guide&#39;</span>)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$Observation
+[1] 0
+
+$Dose
+[1] 1
+
+$Other
+[1] 2
+
+[[4]]
+[1] 4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(x<span class="sc">$</span>EVID, <span class="st">&#39;guide&#39;</span>) <span class="sc">%&lt;&gt;%</span> <span class="fu">reorder</span>(<span class="st">`</span><span class="at">4</span><span class="st">`</span>, <span class="fu">everything</span>())</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(x<span class="sc">$</span>EVID, <span class="st">&#39;guide&#39;</span>) <span class="sc">%&gt;%</span> class</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;list&quot;</code></pre>
+</div>
+</div>
+<h2 id="coerce-haven-input-to-natural-type">Coerce <code>haven</code> input to natural type</h2>
+<p>Note well: xpt format (as in haven::read_xpt, maybe also read_sas) often stores SUBJID as character, even though it usually has the content of an integer. This can lead to errors using <code>bind_rows()</code> on decorated data.frames. Try <code>x$SUBJID %&lt;&gt;% type.convert(as.is=TRUE)</code>.</p>
+
+
+
+
+
+</body></html>

@@ -84,7 +84,7 @@ io_table.character <- function(
 #'
 #' @param x data.frame
 #' @param file passed to \code{\link{write.table}}
-#' @param ext = extension for metadata equivalent of x
+#' @param ext extension for metadata equivalent of x
 # @ 0.6.1, dropping coerce (passed to io_yamlet, which does not implement)
 # @param coerce logical; whether to coerce factor levels to guide; alternatively, a key for the levels
 #' @param meta passed as \code{con} to \code{\link{io_yamlet}}

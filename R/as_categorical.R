@@ -19,7 +19,6 @@ globalVariables(c('guide', '.'))
 #' library(magrittr)
 #' library(tablet)
 #' library(kableExtra)
-#' library(yamlet)
 #' library(dplyr)
 #' library(tibble)
 #' 
@@ -54,21 +53,79 @@ globalVariables(c('guide', '.'))
 #' ')
 #'   
 #' # Note that DOSE is continuous.
+#' 
+#' x$DOSE
+#' 
+#' # Coercible to categorical.
+#' 
+#' x$DOSE %>% as_categorical
+#' 
 #' # Below, we summarize it as categorical.
-#'   
+#' 
 #' x %>% 
 #'   filter(EVID == 0) %>%
 #'   as_categorical(DOSE) %>%
 #'   resolve %>% 
 #'   group_by(STUDYC) %>%
 #'   select(STUDYC, DOSE, AGE, SEX, WT) %>%
-#'   tablet %>% 
+#'   tablet(Missing ~ NULL) %>% 
 #'   as_kable %>%
 #'   kable_classic
 #'   
 
-
 as_categorical <- function(x, ...) UseMethod('as_categorical')
+
+#' Coerce to Categorical
+#' 
+#' "Coerces" to categorical.
+#' This is the default method.  It returns its argument unchanged.
+#' It protects against errors for things that really can't
+#' be meaningfully coerced to categorical (e.g. things without unit-like guides).
+#' 
+#' @export
+#' @keywords internal
+#' @family as_categorical
+#' @param x object
+#' @param ... ignored
+#' @return same class as x
+#'   
+as_categorical.default <- function(x, ...)x
+
+
+#' Coerce dvec to Categorical
+#' 
+#' Coerces 'dvec' to categorical.
+#' Briefly, a continuous variable with units (and a small set of existing values)
+#' is converted to a factor-ready variable.
+#' Candidates are returned unchanged unless they have 
+#' a guide attribute that is recognized as a unit.
+#' 
+#' @export
+#' @keywords internal
+#' @family as_categorical
+#' @param x dvec
+#' @param ... ignored
+#' @return dvec
+
+as_categorical.dvec <- function(x, ...){
+  atr <- attributes(x)
+  nms <- names(atr)
+  has_guide <- 'guide' %in% nms
+  if(!has_guide){
+    return(x)
+  }
+  y <- resolve(x, ...)
+  atr <- attributes(y)
+  nms <- names(atr)
+  has_units <- 'units' %in% nms
+  if(!has_units){
+    return(x)
+  }
+  # now we have a guide that is interpretable as units
+  attr(x, 'guide') <-  .as_categorical(x, attr(x, 'guide'))
+  x
+}
+
 
 #' Coerce decorated to Categorical
 #' 
@@ -80,12 +137,25 @@ as_categorical <- function(x, ...) UseMethod('as_categorical')
 #' @keywords internal
 #' @family as_categorical
 #' @param x decorated
-#' @param ... unquoted names of columns to be converted
+#' @param ... indicated columns, or name-value pairs passed to other methods
 #' @return decorated
 #' @examples
 #' example(as_categorical)
 #'   
-as_categorical.decorated <- function(x, ...)modify(x, ..., guide = .as_categorical(., guide))
+as_categorical.decorated <- function(x, ...){
+  vars <- selected(x, ...)
+  args <- named(x, ...)
+  for(var in vars){
+    x[[var]] <- do.call(
+      as_categorical, 
+      c(
+        list(x = x[[var]]), 
+        args
+      )
+    )
+  }
+  return(x)
+}
 
 # this does not work.
 # .as_categorical <- function(x, guide)structure(names = paste(as.list(sort(unique(x)), guide)))

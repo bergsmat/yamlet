@@ -19,7 +19,7 @@
 
 \item{file}{passed to \code{\link{write.table}}}
 
-\item{ext}{= extension for metadata equivalent of x}
+\item{ext}{extension for metadata equivalent of x}
 
 \item{meta}{passed as \code{con} to \code{\link{io_yamlet}}}
 

@@ -1,5 +1,5 @@
 ---
-title: "Easy Subscripts and Superscripts (PDF)"
+title: Easy Subscripts and Superscripts
 author: "Tim Bergsma"
 date: "`r Sys.Date()`"
 pkgdown:
@@ -25,7 +25,7 @@ output:
       xcolor,
       upgreek
 vignette: >
-  %\VignetteIndexEntry{Easy Subscripts and Superscripts (PDF)}
+  %\VignetteIndexEntry{Easy Subscripts and Superscripts}
   %\VignetteEncoding{UTF-8}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options: 

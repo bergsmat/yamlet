@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{decorated}
 
-\item{...}{unquoted names of columns to be converted}
+\item{...}{indicated columns, or name-value pairs passed to other methods}
 }
 \value{
 decorated
@@ -25,7 +25,9 @@ example(as_categorical)
 }
 \seealso{
 Other as_categorical: 
-\code{\link{as_categorical}()}
+\code{\link{as_categorical}()},
+\code{\link{as_categorical.default}()},
+\code{\link{as_categorical.dvec}()}
 }
 \concept{as_categorical}
 \keyword{internal}

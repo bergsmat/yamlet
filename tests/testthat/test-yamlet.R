@@ -935,7 +935,7 @@ file <- system.file(package = 'yamlet', 'extdata','phenobarb.csv')
 x <- file %>% decorate %>% resolve
 # Note that value has two elements for label and guide.
 expect_equal_to_reference(file = '085.rds',x %>% decorations(value))
-  #'
+
 # The print method defaults to the first, with warning.
 map <- aes(x = time, y = value, color = event)
 #expect_warning(print(x %>% ggplot(map) + geom_point()))
@@ -2066,6 +2066,53 @@ test_that('as_categorical is stable', {
     resolve %>% 
     tablet 
   expect_equal_to_reference(file = '137.rds', result)
+  
+  expect_silent(x$DOSE %>% as_categorical)
 })
 
-
+test_that('drop_unused does not throw errors', {
+ library(tibble)
+ library(magrittr)
+ library(dplyr)
+ library(wrangle)
+ 
+ # We create some sample data, and decorate it.
+ 
+ x <- tribble(
+   ~SUBJID,  ~STUDY, ~AGE, ~SEX, ~WT, ~TIME, ~EVID, ~AMT, ~DV,
+   '101-01', 101,    45,   0,    70,  0,     1,     20,   NA,
+   '101-01', 101,    45,   0,    70,  1,     0,     NA,    1,
+   '101-02', 101,    50,   1,    75,  0,     1,     20,   NA,
+   '101-02', 101,    50,   1,    75,  2,     0,     NA,   10,
+   '201-01', 201,    55,   1,    80,  0,     1,     20,   NA,
+   '201-01', 201,    55,   1,    80,  4,     0,     NA,    5,
+   '201-02', 201,    35,   0,    65,  0,     1,     20,   NA,
+   '201-02', 201,    35,   0,    65,  8,     0,     NA,    3
+ )
+ 
+ x %<>% decorate('
+ 
+ SUBJID: Subject Identifier
+ STUDY:  Study Identifier
+ STUDYC: Study Identifier
+ AGE:    [ Age, year ]
+ SEX:    [ Sex, [ Male: 1, Female: 0 ]]
+ WT:     [ Baseline Body Weight, kg ]
+ TIME:   [ Time Since First Dose, h ]
+ EVID:   [ Event Type, [ Observation: 0, Dose: 1, Other: 2 ]]
+ AMT:    [ Dose Amount, mg ]
+ DV:     [ Drug Concentration, ng/mL ]
+ 
+ ')
+ 
+ 
+ expect_silent(x%$% EVID %>% attr('guide'))
+ 
+ expect_silent(x%$% EVID %>% drop_unused %>% attr('guide'))
+ 
+ expect_silent(x %>% drop_unused %>% decorations(EVID))
+ 
+ expect_silent(x %>% resolve %>% drop_unused %>% decorations(EVID))
+ 
+  
+})
