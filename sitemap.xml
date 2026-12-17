@@ -1,8 +1,8 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://bergsmat.github.io/yamlet/404.html</loc></url>
-<url><loc>https://bergsmat.github.io/yamlet/articles/aesthetics.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/articles/anticipated-questions.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/articles/index.html</loc></url>
-<url><loc>https://bergsmat.github.io/yamlet/articles/questions.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/articles/plot-aesthetics.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/articles/scripted-html.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/articles/yamlet.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/authors.html</loc></url>
@@ -24,6 +24,8 @@
 <url><loc>https://bergsmat.github.io/yamlet/reference/as.data.frame.yamlet.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/as.integer.classified.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/as_categorical.decorated.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/as_categorical.default.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/as_categorical.dvec.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/as_categorical.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/as_decorated.default.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/as_decorated.html</loc></url>
@@ -95,6 +97,11 @@
 <url><loc>https://bergsmat.github.io/yamlet/reference/drop_title.default.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/drop_title.dvec.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/drop_title.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/drop_unused.classified.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/drop_unused.decorated.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/drop_unused.default.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/drop_unused.dvec.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/drop_unused.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/encode.yamlet.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/enscript.data.frame.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/enscript.decorated.html</loc></url>
@@ -190,6 +197,7 @@
 <url><loc>https://bergsmat.github.io/yamlet/reference/redecorate.default.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/redecorate.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/reexports.html</loc></url>
+<url><loc>https://bergsmat.github.io/yamlet/reference/reorder.list.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/rescale.dvec.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/resolve.classified.html</loc></url>
 <url><loc>https://bergsmat.github.io/yamlet/reference/resolve.data.frame.html</loc></url>

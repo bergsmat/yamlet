@@ -34,7 +34,7 @@ io_csv(
 
 - ext:
 
-  = extension for metadata equivalent of x
+  extension for metadata equivalent of x
 
 - meta:
 
@@ -43,8 +43,9 @@ io_csv(
 
 - gz:
 
-  logical; guessed by default from `x`; if TRUE, '.gz' extension
-  enforced present for (character) `file` and absent for default `meta`
+  logical; guessed by default from `x`; if TRUE, '.gz' extension and
+  compression enforced present for (character) `file` and absent for
+  default `meta`
 
 - useBytes:
 

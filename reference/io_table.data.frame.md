@@ -30,7 +30,7 @@ io_table(
 
 - ext:
 
-  = extension for metadata equivalent of x
+  extension for metadata equivalent of x
 
 - meta:
 

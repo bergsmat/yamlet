@@ -11,7 +11,7 @@ is converted to a factor-ready variable."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">yamlet</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.5.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,10 +23,10 @@ is converted to a factor-ready variable."></head><body>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/aesthetics.html">Specify Plot Aesthetics</a></li>
-    <li><a class="dropdown-item" href="../articles/questions.html">How Do I ...</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/anticipated-questions.html">How Do I ... ?</a></li>
+    <li><a class="dropdown-item" href="../articles/plot-aesthetics.html">Specify Plot Aesthetics</a></li>
     <li><a class="dropdown-item" href="../articles/scripted-html.html">Easy Subscripts and Superscripts (HTML)</a></li>
-    <li><a class="dropdown-item" href="../articles/scripted-pdf.pdf">Easy Subscripts and Superscripts (PDF) (PDF)</a></li>
+    <li><a class="dropdown-item" href="../articles/scripted-pdf.pdf">Easy Subscripts and Superscripts (PDF)</a></li>
   </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -65,7 +65,7 @@ is converted to a factor-ready variable.</p>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>unquoted names of columns to be converted</p></dd>
+<dd><p>indicated columns, or name-value pairs passed to other methods</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -75,7 +75,9 @@ is converted to a factor-ready variable.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other as_categorical:
-<code><a href="as_categorical.html">as_categorical()</a></code></p></div>
+<code><a href="as_categorical.html">as_categorical()</a></code>,
+<code><a href="as_categorical.default.html">as_categorical.default()</a></code>,
+<code><a href="as_categorical.dvec.html">as_categorical.dvec()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -89,8 +91,6 @@ is converted to a factor-ready variable.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; library(tablet)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; library(kableExtra)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; library(yamlet)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; library(dplyr)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -128,15 +128,43 @@ is converted to a factor-ready variable.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+ ')</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; # Note that DOSE is continuous.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; x$DOSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12.0 12.0  1.2  1.2  2.4  2.4  6.0  6.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"label")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Dose Amount"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"guide")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "mg"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; # Coercible to categorical.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; x$DOSE %&gt;% as_categorical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12.0 12.0  1.2  1.2  2.4  2.4  6.0  6.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"label")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Dose Amount"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"guide")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"guide")$`1.2 mg`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"guide")$`2.4 mg`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"guide")$`6 mg`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"guide")$`12 mg`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; # Below, we summarize it as categorical.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg&gt; x %&gt;% </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   filter(EVID == 0) %&gt;%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   as_categorical(DOSE) %&gt;%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   resolve %&gt;% </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   group_by(STUDYC) %&gt;%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   select(STUDYC, DOSE, AGE, SEX, WT) %&gt;%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   tablet %&gt;% </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   tablet(Missing ~ NULL) %&gt;% </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   as_kable %&gt;%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> as_ctg+   kable_classic</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;table class=" lightable-classic" style="font-family: &amp;quot;Arial Narrow&amp;quot;, &amp;quot;Source Sans Pro&amp;quot;, sans-serif; margin-left: auto; margin-right: auto;"&gt;</span>
@@ -174,7 +202,7 @@ is converted to a factor-ready variable.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; NA &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 1 (25%) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/tr&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr grouplength="3"&gt;&lt;td colspan="4" style="border-bottom: 1px solid;"&gt;&lt;strong&gt;Age (year)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr grouplength="2"&gt;&lt;td colspan="4" style="border-bottom: 1px solid;"&gt;&lt;strong&gt;Age (year)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;padding-left: 2em;" indentlevel="1"&gt; Mean (SD) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 47.5 (3.54) &lt;/td&gt;</span>
@@ -186,12 +214,6 @@ is converted to a factor-ready variable.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 47.5 (45, 50) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 45 (35, 55) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 47.5 (35, 55) &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/tr&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;padding-left: 2em;" indentlevel="1"&gt; Missing &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 0 &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 0 &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 0 &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr grouplength="2"&gt;&lt;td colspan="4" style="border-bottom: 1px solid;"&gt;&lt;strong&gt;Sex&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
@@ -206,7 +228,7 @@ is converted to a factor-ready variable.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 1 (50%) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 2 (50%) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/tr&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr grouplength="3"&gt;&lt;td colspan="4" style="border-bottom: 1px solid;"&gt;&lt;strong&gt;Baseline Body Weight (kg)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr grouplength="2"&gt;&lt;td colspan="4" style="border-bottom: 1px solid;"&gt;&lt;strong&gt;Baseline Body Weight (kg)&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;padding-left: 2em;" indentlevel="1"&gt; Mean (SD) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 72.5 (3.54) &lt;/td&gt;</span>
@@ -218,12 +240,6 @@ is converted to a factor-ready variable.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 72.5 (70, 75) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 72.5 (65, 80) &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 72.5 (65, 80) &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/tr&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;tr&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;padding-left: 2em;" indentlevel="1"&gt; Missing &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 0 &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 0 &lt;/td&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;td style="text-align:left;"&gt; 0 &lt;/td&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/tr&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/tbody&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/table&gt;</span>

@@ -22,6 +22,8 @@
   : Retrieve Groups Decorations
 - [`desolve()`](https://bergsmat.github.io/yamlet/reference/desolve.md)
   : Undo Effects of Resolve
+- [`drop_unused()`](https://bergsmat.github.io/yamlet/reference/drop_unused.md)
+  : Drop Unused Guide Elements
 - [`ggplot(`*`<decorated>`*`)`](https://bergsmat.github.io/yamlet/reference/ggplot.decorated.md)
   : Create a New ggplot for a Decorated Data Frame
 - [`group_by_decorations()`](https://bergsmat.github.io/yamlet/reference/group_by_decorations.md)
@@ -38,6 +40,8 @@
   Modify Attributes of Indicated Components
 - [`redecorate()`](https://bergsmat.github.io/yamlet/reference/redecorate.md)
   : Redecorate a List-like Object
+- [`reorder(`*`<list>`*`)`](https://bergsmat.github.io/yamlet/reference/reorder.list.md)
+  : Reorder a List
 - [`resolve()`](https://bergsmat.github.io/yamlet/reference/resolve.md)
   : Resolve Guide
 - [`symmetric()`](https://bergsmat.github.io/yamlet/reference/symmetric.md)

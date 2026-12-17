@@ -19,7 +19,7 @@ as_categorical(x, ...)
 
 - ...:
 
-  unquoted names of columns to be converted
+  indicated columns, or name-value pairs passed to other methods
 
 ## Value
 
@@ -28,7 +28,9 @@ decorated
 ## See also
 
 Other as_categorical:
-[`as_categorical()`](https://bergsmat.github.io/yamlet/reference/as_categorical.md)
+[`as_categorical()`](https://bergsmat.github.io/yamlet/reference/as_categorical.md),
+[`as_categorical.default()`](https://bergsmat.github.io/yamlet/reference/as_categorical.default.md),
+[`as_categorical.dvec()`](https://bergsmat.github.io/yamlet/reference/as_categorical.dvec.md)
 
 ## Examples
 
@@ -42,8 +44,6 @@ example(as_categorical)
 #> as_ctg> library(tablet)
 #> 
 #> as_ctg> library(kableExtra)
-#> 
-#> as_ctg> library(yamlet)
 #> 
 #> as_ctg> library(dplyr)
 #> 
@@ -81,15 +81,43 @@ example(as_categorical)
 #> as_ctg+ ')
 #> 
 #> as_ctg> # Note that DOSE is continuous.
+#> as_ctg> 
+#> as_ctg> x$DOSE
+#> [1] 12.0 12.0  1.2  1.2  2.4  2.4  6.0  6.0
+#> attr(,"label")
+#> [1] "Dose Amount"
+#> attr(,"guide")
+#> [1] "mg"
+#> 
+#> as_ctg> # Coercible to categorical.
+#> as_ctg> 
+#> as_ctg> x$DOSE %>% as_categorical
+#> [1] 12.0 12.0  1.2  1.2  2.4  2.4  6.0  6.0
+#> attr(,"label")
+#> [1] "Dose Amount"
+#> attr(,"guide")
+#> attr(,"guide")$`1.2 mg`
+#> [1] 1.2
+#> 
+#> attr(,"guide")$`2.4 mg`
+#> [1] 2.4
+#> 
+#> attr(,"guide")$`6 mg`
+#> [1] 6
+#> 
+#> attr(,"guide")$`12 mg`
+#> [1] 12
+#> 
+#> 
 #> as_ctg> # Below, we summarize it as categorical.
-#> as_ctg>   
+#> as_ctg> 
 #> as_ctg> x %>% 
 #> as_ctg+   filter(EVID == 0) %>%
 #> as_ctg+   as_categorical(DOSE) %>%
 #> as_ctg+   resolve %>% 
 #> as_ctg+   group_by(STUDYC) %>%
 #> as_ctg+   select(STUDYC, DOSE, AGE, SEX, WT) %>%
-#> as_ctg+   tablet %>% 
+#> as_ctg+   tablet(Missing ~ NULL) %>% 
 #> as_ctg+   as_kable %>%
 #> as_ctg+   kable_classic
 #> <table class=" lightable-classic" style="font-family: &quot;Arial Narrow&quot;, &quot;Source Sans Pro&quot;, sans-serif; margin-left: auto; margin-right: auto;">
@@ -127,7 +155,7 @@ example(as_categorical)
 #>    <td style="text-align:left;"> NA </td>
 #>    <td style="text-align:left;"> 1 (25%) </td>
 #>   </tr>
-#>   <tr grouplength="3"><td colspan="4" style="border-bottom: 1px solid;"><strong>Age (year)</strong></td></tr>
+#>   <tr grouplength="2"><td colspan="4" style="border-bottom: 1px solid;"><strong>Age (year)</strong></td></tr>
 #> <tr>
 #>    <td style="text-align:left;padding-left: 2em;" indentlevel="1"> Mean (SD) </td>
 #>    <td style="text-align:left;"> 47.5 (3.54) </td>
@@ -139,12 +167,6 @@ example(as_categorical)
 #>    <td style="text-align:left;"> 47.5 (45, 50) </td>
 #>    <td style="text-align:left;"> 45 (35, 55) </td>
 #>    <td style="text-align:left;"> 47.5 (35, 55) </td>
-#>   </tr>
-#>   <tr>
-#>    <td style="text-align:left;padding-left: 2em;" indentlevel="1"> Missing </td>
-#>    <td style="text-align:left;"> 0 </td>
-#>    <td style="text-align:left;"> 0 </td>
-#>    <td style="text-align:left;"> 0 </td>
 #>   </tr>
 #>   <tr grouplength="2"><td colspan="4" style="border-bottom: 1px solid;"><strong>Sex</strong></td></tr>
 #> <tr>
@@ -159,7 +181,7 @@ example(as_categorical)
 #>    <td style="text-align:left;"> 1 (50%) </td>
 #>    <td style="text-align:left;"> 2 (50%) </td>
 #>   </tr>
-#>   <tr grouplength="3"><td colspan="4" style="border-bottom: 1px solid;"><strong>Baseline Body Weight (kg)</strong></td></tr>
+#>   <tr grouplength="2"><td colspan="4" style="border-bottom: 1px solid;"><strong>Baseline Body Weight (kg)</strong></td></tr>
 #> <tr>
 #>    <td style="text-align:left;padding-left: 2em;" indentlevel="1"> Mean (SD) </td>
 #>    <td style="text-align:left;"> 72.5 (3.54) </td>
@@ -171,12 +193,6 @@ example(as_categorical)
 #>    <td style="text-align:left;"> 72.5 (70, 75) </td>
 #>    <td style="text-align:left;"> 72.5 (65, 80) </td>
 #>    <td style="text-align:left;"> 72.5 (65, 80) </td>
-#>   </tr>
-#>   <tr>
-#>    <td style="text-align:left;padding-left: 2em;" indentlevel="1"> Missing </td>
-#>    <td style="text-align:left;"> 0 </td>
-#>    <td style="text-align:left;"> 0 </td>
-#>    <td style="text-align:left;"> 0 </td>
 #>   </tr>
 #> </tbody>
 #> </table>
